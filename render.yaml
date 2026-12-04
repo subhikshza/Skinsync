@@ -1,5 +1,7 @@
-# Render Blueprint: the FastAPI backend.
-# Render reads this file when you choose New -> Blueprint and pick this repo.
+# Render Blueprint: the whole app on Render.
+# 1) skinsync-api: FastAPI web service (free tier sleeps when idle).
+# 2) skinsync: the React build as a static site (served from a CDN, never sleeps),
+#    so the page always loads and can show "waking up the server" while the API starts.
 services:
   - type: web
     name: skinsync-api
@@ -13,6 +15,20 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.7
       - key: GEMINI_API_KEY
-        sync: false          # you paste the key in Render's dashboard; it never goes in git
+        sync: false          # pasted in Render's dashboard; never in git
       - key: ALLOWED_ORIGINS
-        sync: false          # set to your Vercel address after the frontend is live
+        sync: false          # the static site's address, e.g. https://skinsync.onrender.com
+
+  - type: web
+    name: skinsync
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL    # read by Vite at build time
+        value: https://skinsync-api-ll6c.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
