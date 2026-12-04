@@ -227,3 +227,8 @@ node_modules/
 frontend/dist/
 # Private interview prep, never pushed
 INTERVIEW_NOTES.md
+
+# Old copies, backups and editor settings: never in the repo
+*.zip
+skinsync-step2/
+.vscode/
