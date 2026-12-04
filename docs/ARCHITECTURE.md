@@ -254,7 +254,6 @@ skinsync/
   frontend/
     src/           App.jsx, api.js, styles.css, main.jsx
   docs/            PHASE1_RESEARCH.md, ARCHITECTURE.md
-  INTERVIEW_NOTES.md
   README.md
 ```
 
