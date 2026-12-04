@@ -151,9 +151,9 @@ function Conflicts({ conflicts }) {
   );
 }
 
-export function RulesPanel({ rules }) {
+export function RulesPanel({ rules, open = false }) {
   return (
-    <details className="rules">
+    <details className="rules" open={open}>
       <summary>How SkinSync decides (all {rules.conflicts.length + rules.timing.length} rules and their sources)</summary>
       <table>
         <thead>

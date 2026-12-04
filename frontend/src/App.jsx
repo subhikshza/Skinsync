@@ -8,6 +8,13 @@ const SHELF_KEY = "skinsync.shelf";
 const SKIP_KEY = "skinsync.skipped";
 const MAX_SHELF = 15;
 
+// Main pages: id, label, icon path.
+const PAGES = [
+  ["home", "Home", "M3 11 12 4l9 7v9h-6v-6H9v6H3z"],
+  ["week", "My week", "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"],
+  ["how", "How it works", "M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"],
+];
+
 // Browser storage keeps the shelf across refreshes. It can be unavailable,
 // so both reading and writing are wrapped.
 function load(key) {
@@ -52,12 +59,14 @@ export default function App() {
   const [rules, setRules] = useState(null);
   const [shelf, setShelf] = useState(() => load(SHELF_KEY));
   const [skipped, setSkipped] = useState(() => load(SKIP_KEY));
-  const [view, setView] = useState("home");     // "home", "result" or a product type
+  const [view, setView] = useState("home");     // "home", "week", "how" or a product type
   const [level, setLevel] = useState("beginner");
   const [routine, setRoutine] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
+  const [brand, setBrand] = useState("all");
+  const [bagOpen, setBagOpen] = useState(false);
   const timer = useRef(null);
 
   useEffect(() => {
@@ -77,6 +86,12 @@ export default function App() {
     window.scrollTo(0, 0);                      // braces matter: an effect must not return a value
   }, [view]);
   useEffect(() => {
+    if (!bagOpen) return;
+    const close = (e) => e.key === "Escape" && setBagOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [bagOpen]);
+  useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(""), 2200);
     return () => clearTimeout(t);
@@ -91,7 +106,14 @@ export default function App() {
     clearTimeout(timer.current);                // cancel a pending auto-return
     timer.current = null;
     setError("");
+    setBrand("all");
+    setBagOpen(false);
     setView(target);
+  }
+
+  function remove(id) {
+    setRoutine(null);
+    setShelf(shelf.filter((x) => x !== id));
   }
 
   function pick(step, product, bottle) {
@@ -137,7 +159,7 @@ export default function App() {
     setError("");
     try {
       setRoutine(await generateRoutine(shelf, level));
-      setView("result");
+      setView("week");
     } catch (e) {
       setError(e.message);
     } finally {
@@ -146,12 +168,22 @@ export default function App() {
   }
 
   const step = STEPS.find((s) => s.type === view);
+  const tab = step ? "home" : view;              // picking a product still counts as Home
 
   return (
     <div className="app">
-      <nav className="top">
+      <nav className="top" aria-label="Main">
         <button className="logo" onClick={() => go("home")}>SkinSync</button>
-        <button className="bag" onClick={() => go("home")} aria-label={`Your shelf: ${shelf.length} products`}>
+        <div className="tabs">
+          {PAGES.map(([id, label, icon]) => (
+            <button key={id} className={tab === id ? "tab on" : "tab"} aria-current={tab === id ? "page" : undefined}
+              onClick={() => go(id)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+              <span>{label}</span>
+            </button>
+          ))}
+        </div>
+        <button className="bag" onClick={() => setBagOpen(true)} aria-label={`Your shelf: ${shelf.length} products`}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 9V6a3 3 0 0 1 6 0v3" /></svg>
           <span key={shelf.length} className="count">{shelf.length}</span>
         </button>
@@ -210,7 +242,6 @@ export default function App() {
               </section>
             )}
 
-            {rules && <RulesPanel rules={rules} />}
           </>
         )}
 
@@ -227,8 +258,21 @@ export default function App() {
                 <button className="primary" onClick={() => go("home")}>Done ({picks(step.type).length})</button>
               )}
             </div>
+            {(() => {
+              const brands = [...new Set(products.filter((p) => p.type === step.type).map((p) => p.brand))].sort();
+              return brands.length > 1 && (
+                <div className="brands" role="group" aria-label="Filter by brand">
+                  {["all", ...brands].map((b) => (
+                    <button key={b} className={brand === b ? "chip on" : "chip"} aria-pressed={brand === b}
+                      onClick={() => setBrand(b)}>
+                      {b === "all" ? "All brands" : b}
+                    </button>
+                  ))}
+                </div>
+              );
+            })()}
             <div className="shelf-grid">
-              {products.filter((p) => p.type === step.type).map((p) => (
+              {products.filter((p) => p.type === step.type && (brand === "all" || p.brand === brand)).map((p) => (
                 <ProductCard key={p.id} product={p} picked={shelf.includes(p.id)}
                   onPick={(bottle) => pick(step, p, bottle)} />
               ))}
@@ -236,11 +280,34 @@ export default function App() {
           </section>
         )}
 
-        {view === "result" && routine && (
+        {view === "week" && (routine ? (
           <>
             <button className="link" onClick={() => go("home")}>Change my products</button>
             <Results routine={routine} shelf={shelf} level={level} />
           </>
+        ) : (
+          <section className="empty">
+            <h1>Your week</h1>
+            <p>{shelf.length
+              ? "Your shelf is ready. Build your week to see it here."
+              : "Pick your products on Home first, then build your week."}</p>
+            {shelf.length > 0
+              ? <button className="primary" disabled={loading} onClick={build}>{loading ? "Building your week…" : "Build my week"}</button>
+              : <button className="primary" onClick={() => go("home")}>Go to Home</button>}
+          </section>
+        ))}
+
+        {view === "how" && (
+          <section className="how">
+            <h1>How SkinSync works</h1>
+            <ol className="how-steps">
+              <li><strong>You pick what you own.</strong> One step at a time, or skip a step.</li>
+              <li><strong>Fixed rules check every pair.</strong> Each rule links to its source below. No AI decides anything here.</li>
+              <li><strong>We plan your week.</strong> Clashing products go on different days or times, and strong ones are limited for beginners.</li>
+              <li><strong>AI only explains.</strong> Tap "Explain my week" for the plan in simple words.</li>
+            </ol>
+            {rules && <RulesPanel rules={rules} open />}
+          </section>
         )}
 
         <footer>
@@ -248,6 +315,41 @@ export default function App() {
           Patch test new products and see a dermatologist for skin conditions.
         </footer>
       </main>
+
+      {bagOpen && (
+        <div className="scrim" onClick={() => setBagOpen(false)}>
+          <aside className="bag-panel" role="dialog" aria-modal="true" aria-label="Your shelf"
+            onClick={(e) => e.stopPropagation()}>
+            <div className="bag-head">
+              <h2>Your shelf ({shelf.length})</h2>
+              <button className="link" onClick={() => setBagOpen(false)} autoFocus>Close</button>
+            </div>
+            {!shelf.length && <p className="muted">Nothing yet. Pick products step by step on Home.</p>}
+            {STEPS.map((s) => {
+              const items = picks(s.type);
+              if (!items.length && !skipped.includes(s.type)) return null;
+              return (
+                <div key={s.type} className="bag-group">
+                  <h3>{s.label}</h3>
+                  {items.length ? items.map((p) => (
+                    <div key={p.id} className="bag-item">
+                      <Bottle type={p.type} />
+                      <span><span className="brand">{p.brand}</span>{p.name}</span>
+                      <button className="remove" onClick={() => remove(p.id)} aria-label={`Remove ${p.name}`}>Remove</button>
+                    </div>
+                  )) : <p className="muted">Skipped</p>}
+                </div>
+              );
+            })}
+            {shelf.length > 0 && (
+              <button className="primary" disabled={loading}
+                onClick={() => { setBagOpen(false); build(); }}>
+                {loading ? "Building your week…" : "Build my week"}
+              </button>
+            )}
+          </aside>
+        </div>
+      )}
 
       <div className={toast ? "toast show" : "toast"} role="status">{toast}</div>
     </div>
