@@ -12,6 +12,7 @@ Pick the products you own. SkinSync finds the conflicts between them (for exampl
 - 30 products sold in India (25 from Indian brands), each with a source link
 - 7 conflict rules and 4 timing rules, each with a source
 - Beginner and regular levels (beginners get strong actives on fewer days)
+- **"My product isn't here"**: paste any product's ingredient list; SkinSync finds the actives (typos included), you confirm, and it is planned like any other product
 - Step-by-step routine builder: pick or skip each step, then see the plan one day at a time
 - A reasons table: why each product is on the days it is on
 - **Explain my week** (AI): Gemini rewords the finished plan in simple words. Rules decide, AI only explains. Works without a key too, with a standard explanation.

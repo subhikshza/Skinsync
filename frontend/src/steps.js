@@ -3,6 +3,7 @@ export const STEPS = [
   { type: "cleanser", label: "Face wash", plural: "face washes", skip: "I don't use a face wash" },
   { type: "toner", label: "Toner", plural: "toners", skip: "No toner for me" },
   { type: "serum", label: "Serum", plural: "serums", skip: "No serum for me", many: true },
+  { type: "eye_cream", label: "Eye cream", plural: "eye creams", skip: "No eye cream" },
   { type: "moisturizer", label: "Moisturiser", plural: "moisturisers", skip: "No moisturiser for me" },
   { type: "sunscreen", label: "Sunscreen", plural: "sunscreens", skip: "No sunscreen yet" },
 ];
@@ -30,4 +31,8 @@ export const STRENGTHS = {
   "dermaco-hyaluronic-sunscreen-gel": ["1% hyaluronic acid"],
   "ordinary-niacinamide-10-zinc-1": ["10% niacinamide", "1% zinc"],
   "ordinary-glycolic-acid-7-toner": ["7% glycolic acid"],
+  "dermdoc-4-niacinamide-uv-spf50": ["4% niacinamide", "SPF 50"],
+  "minimalist-alpha-arbutin-2-serum": ["2% alpha arbutin"],
+  "minimalist-vitamin-k-retinal-eye-cream": ["0.1% retinal", "3% caffeine"],
+  "wishcare-213-nmf-water-gel": ["2% niacinamide", "1% zinc PCA", "3% NMF"],
 };

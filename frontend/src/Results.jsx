@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { explainRoutine } from "./api.js";
 
-export default function Results({ routine, shelf, level }) {
+export default function Results({ routine, shelf, customs, level }) {
   return (
     <>
       <h1 className="center">Your week</h1>
       <Warnings items={routine.warnings} />
       <WeekGrid days={routine.days} />
-      <Explain shelf={shelf} level={level} />
+      <Explain shelf={shelf} customs={customs} level={level} />
       <Plan plan={routine.plan} />
       <Conflicts conflicts={routine.conflicts} />
     </>
@@ -69,7 +69,7 @@ function Slot({ title, tone, steps }) {
 }
 
 // A1: asks the server for a simple-words explanation of the plan on screen.
-function Explain({ shelf, level }) {
+function Explain({ shelf, customs, level }) {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -78,7 +78,7 @@ function Explain({ shelf, level }) {
     setBusy(true);
     setFailed(false);
     try {
-      setResult(await explainRoutine(shelf, level));
+      setResult(await explainRoutine(shelf, customs, level));
     } catch {
       setFailed(true);
     } finally {

@@ -5,12 +5,13 @@ so a typo in a data file fails at startup instead of in front of a user.
 """
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Family = Literal[
     "retinoid", "aha", "bha", "vitamin_c", "benzoyl_peroxide", "niacinamide", "none"
 ]
-ProductType = Literal["cleanser", "toner", "serum", "treatment", "moisturizer", "sunscreen"]
+ProductType = Literal["cleanser", "toner", "serum", "treatment", "eye_cream", "moisturizer",
+                      "sunscreen"]
 Slot = Literal["AM", "PM"]
 Level = Literal["beginner", "regular"]
 
@@ -68,8 +69,33 @@ class Rules(BaseModel):
 
 # ---------- API requests ----------
 
+class CustomProduct(BaseModel):
+    """A product the user added by pasting its ingredient list.
+
+    Lives only in the user's browser; the server never stores it.
+    `actives` are ingredient ids the user confirmed.
+    """
+    id: str = Field(pattern=r"^custom-[a-z0-9-]{1,60}$")
+    name: str = Field(min_length=1, max_length=80)
+    brand: str = Field(default="Added by you", max_length=40)
+    type: ProductType
+    actives: list[str] = Field(default=[], max_length=20)
+
+
 class ShelfRequest(BaseModel):
-    product_ids: list[str] = Field(min_length=1, max_length=15)
+    product_ids: list[str] = Field(default=[], max_length=15)
+    custom_products: list[CustomProduct] = Field(default=[], max_length=15)
+
+    @model_validator(mode="after")
+    def shelf_size(self):
+        total = len(self.product_ids) + len(self.custom_products)
+        if not 1 <= total <= 15:
+            raise ValueError("A shelf needs between 1 and 15 products.")
+        return self
+
+
+class MatchRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=5000)
 
 
 class RoutineRequest(ShelfRequest):

@@ -20,6 +20,13 @@ const SHAPES = {
       <path className="cap" d="M33 40V20a7 7 0 0 1 14 0v20z" />
     </>
   ),
+  eye_cream: (
+    <>
+      <path className="body" d="M28 30h24l-3 64H31z" />
+      <rect className="cap" x="32" y="95" width="16" height="18" rx="3" />
+      <rect className="cap" x="28" y="25" width="24" height="6" rx="2" />
+    </>
+  ),
   moisturizer: (
     <>
       <rect className="body" x="8" y="70" width="64" height="43" rx="14" />

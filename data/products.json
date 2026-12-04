@@ -368,5 +368,87 @@
       "ceramides"
     ],
     "source_url": "https://www.nykaa.com/tonymoly-wonder-ceramide-mochi-toner/p/1201911"
+  },
+  {
+    "id": "dermdoc-4-niacinamide-uv-spf50",
+    "name": "4% Niacinamide Ultra Violet Brightening Sunscreen SPF 50 PA+++",
+    "brand": "Dermdoc",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 370,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://buydermdoc.com/products/dermdoc-4-niacinamide-ultra-violet-brightening-sunscreen",
+    "note": "Price is the 60 g pack on Purplle; the brand page shows no MRP. Survey: 5 users."
+  },
+  {
+    "id": "ponds-super-light-gel",
+    "name": "Super Light Gel Oil-Free Moisturiser (Hyaluronic Acid + Vitamin E)",
+    "brand": "Pond's",
+    "brand_origin": "US",
+    "type": "moisturizer",
+    "price_inr": 400,
+    "actives": [
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://ponds.in/products/super-light-gel-with-hyaluronic-acid-vitamin-e",
+    "note": "MRP for 200 g from the brand page. Survey: 4 users."
+  },
+  {
+    "id": "plum-green-tea-alcohol-free-toner",
+    "name": "Green Tea Alcohol-Free Toner",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 420,
+    "actives": [
+      "glycolic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/green-tea-alcohol-free-toner-mini-50-ml",
+    "note": "Brand page names green tea and glycolic acid. MRP for 200 ml from 1mg. Survey: 3 users."
+  },
+  {
+    "id": "minimalist-alpha-arbutin-2-serum",
+    "name": "Alpha Arbutin 2% Face Serum",
+    "brand": "Minimalist",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 549,
+    "actives": [
+      "alpha-arbutin",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://beminimalist.co/collections/dry-skin/products/alpha-arbutin-2",
+    "note": "Also has butylresorcinol and ferulic acid (not tracked). Survey: 2 users."
+  },
+  {
+    "id": "minimalist-vitamin-k-retinal-eye-cream",
+    "name": "Vitamin K + Retinal 0.1% Eye Cream",
+    "brand": "Minimalist",
+    "brand_origin": "IN",
+    "type": "eye_cream",
+    "price_inr": 499,
+    "actives": [
+      "retinal",
+      "niacinamide",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://beminimalist.co/products/vitamin-k-retinal-01-eye-cream",
+    "note": "0.1% retinal plus 3% caffeine and vitamin K. Survey: 2 users."
+  },
+  {
+    "id": "wishcare-213-nmf-water-gel",
+    "name": "2:1:3 NMF Water Gel Moisturizer",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 399,
+    "actives": [
+      "niacinamide",
+      "zinc-pca"
+    ],
+    "source_url": "https://www.nykaa.com/wishcare-2-1-3-nmf-water-gel-moisturizer-for-oily-sensitive-skin-oil-free-controls-oil-hydrates/p/23106820",
+    "note": "2% niacinamide, 1% zinc PCA, 3% NMF. No brand page found; one database lists an AHA, so check the label. Survey: 2 users."
   }
 ]

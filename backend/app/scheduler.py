@@ -9,12 +9,13 @@ from .models import Conflict, Day, PlanItem, Product, Routine, Step
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 # Layering order inside one routine: thinnest first, sunscreen last.
-TYPE_ORDER = {"cleanser": 1, "toner": 2, "serum": 3, "treatment": 4,
-              "moisturizer": 5, "sunscreen": 6}
+TYPE_ORDER = {"cleanser": 1, "toner": 2, "serum": 3, "treatment": 4, "eye_cream": 5,
+              "moisturizer": 6, "sunscreen": 7}
 
 # Where a product type normally goes when no rule says otherwise.
 DEFAULT_SLOTS = {"cleanser": {"AM", "PM"}, "toner": {"AM", "PM"}, "serum": {"AM", "PM"},
-                 "treatment": {"PM"}, "moisturizer": {"AM", "PM"}, "sunscreen": {"AM"}}
+                 "treatment": {"PM"}, "eye_cream": {"AM", "PM"}, "moisturizer": {"AM", "PM"},
+                 "sunscreen": {"AM"}}
 
 # Who gets first pick of a day when two actives are tied.
 FAMILY_PRIORITY = ["retinoid", "aha", "bha", "benzoyl_peroxide", "vitamin_c"]

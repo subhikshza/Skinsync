@@ -33,7 +33,7 @@ def days_with(routine, product_id, slot):
 # ---------- data ----------
 
 def test_catalog_size_and_sources():
-    assert 25 <= len(catalog.products) <= 30
+    assert len(catalog.products) >= 25
     assert all(p.source_url.startswith("https://") for p in catalog.products.values())
     assert all(r.source_url.startswith("https://") for r in catalog.rules.conflicts)
 
@@ -142,3 +142,24 @@ def test_face_wash_that_clashes_in_both_routines_is_left_out_with_a_warning():
     assert days_with(r, BP_WASH, "am") == [] and days_with(r, BP_WASH, "pm") == []
     assert any("Benzoyl Peroxide" in w for w in r.warnings)
     assert all("left out" in c.resolved_how for c in r.conflicts if BP_WASH in (c.product_a, c.product_b))
+
+
+# ---------- survey products (Dec 2026) ----------
+
+def test_plum_green_tea_toner_is_an_aha_and_clashes_with_retinol():
+    toner = catalog.products["plum-green-tea-alcohol-free-toner"]
+    assert "aha" in catalog.families_of(toner)
+    found = detect_conflicts(shelf(RETINOL, "plum-green-tea-alcohol-free-toner"), catalog)
+    assert any(c.severity in ("high", "medium") for c in found)
+
+
+def test_retinal_eye_cream_is_night_only_and_kept_away_from_acids():
+    eye = "minimalist-vitamin-k-retinal-eye-cream"
+    r = build_week(shelf(eye, GLYCOLIC, SUNSCREEN, MOISTURIZER), "beginner", catalog)
+    assert not days_with(r, eye, "am")
+    assert not set(days_with(r, eye, "pm")) & set(days_with(r, GLYCOLIC, "pm"))
+    # eye cream goes after serums and before moisturizer
+    for d in r.days:
+        types = [s.type for s in d.pm]
+        if "eye_cream" in types and "moisturizer" in types:
+            assert types.index("eye_cream") < types.index("moisturizer")

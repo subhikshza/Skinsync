@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { generateRoutine, getProducts, getRules } from "./api.js";
+import { generateRoutine, getIngredients, getProducts, getRules } from "./api.js";
 import Bottle from "./Bottle.jsx";
+import OtherForm from "./OtherForm.jsx";
 import Results, { RulesPanel } from "./Results.jsx";
 import { STEPS, STRENGTHS } from "./steps.js";
 
 const SHELF_KEY = "skinsync.shelf";
 const SKIP_KEY = "skinsync.skipped";
+const CUSTOM_KEY = "skinsync.custom";
 const MAX_SHELF = 15;
 
 // Main pages: id, label, icon path.
@@ -55,7 +57,10 @@ function flyToBag(from) {
 }
 
 export default function App() {
-  const [products, setProducts] = useState([]);
+  const [catalogue, setCatalogue] = useState([]);
+  const [customs, setCustoms] = useState(() => load(CUSTOM_KEY));   // products the user added
+  const [ingredients, setIngredients] = useState([]);
+  const [otherFor, setOtherFor] = useState(null);                   // step whose "Other" form is open
   const [rules, setRules] = useState(null);
   const [shelf, setShelf] = useState(() => load(SHELF_KEY));
   const [skipped, setSkipped] = useState(() => load(SKIP_KEY));
@@ -70,18 +75,20 @@ export default function App() {
   const timer = useRef(null);
 
   useEffect(() => {
-    Promise.all([getProducts(), getRules()])
-      .then(([p, r]) => {
-        setProducts(p);
+    Promise.all([getProducts(), getRules(), getIngredients()])
+      .then(([p, r, ing]) => {
+        setCatalogue(p);
         setRules(r);
-        // Drop saved ids that no longer exist in the catalogue.
-        setShelf((s) => s.filter((id) => p.some((x) => x.id === id)));
+        setIngredients(ing);
+        // Drop saved ids that no longer exist (user-added ones live in the browser).
+        setShelf((s) => s.filter((id) => id.startsWith("custom-") || p.some((x) => x.id === id)));
       })
       .catch(() => setError("Could not reach the SkinSync server. Is the backend running?"));
   }, []);
 
   useEffect(() => save(SHELF_KEY, shelf), [shelf]);
   useEffect(() => save(SKIP_KEY, skipped), [skipped]);
+  useEffect(() => save(CUSTOM_KEY, customs), [customs]);
   useEffect(() => {
     window.scrollTo(0, 0);                      // braces matter: an effect must not return a value
   }, [view]);
@@ -97,6 +104,7 @@ export default function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
+  const products = [...catalogue, ...customs.map((c) => ({ ...c, price_inr: null, custom: true }))];
   const byId = Object.fromEntries(products.map((p) => [p.id, p]));
   const picks = (type) => shelf.map((id) => byId[id]).filter((p) => p && p.type === type);
   const isDone = (type) => picks(type).length > 0 || skipped.includes(type);
@@ -108,6 +116,7 @@ export default function App() {
     setError("");
     setBrand("all");
     setBagOpen(false);
+    setOtherFor(null);
     setView(target);
   }
 
@@ -147,6 +156,18 @@ export default function App() {
     go("home");
   }
 
+  // "Other": the user pasted an ingredient list and confirmed the actives.
+  function addCustom(step, { name, brand, actives, activeNames }) {
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "product";
+    const product = {
+      id: `custom-${slug}-${Math.random().toString(36).slice(2, 6)}`,
+      name, brand: brand || "Added by you", type: step.type, actives, activeNames,
+    };
+    setCustoms([...customs, product]);
+    setOtherFor(null);
+    pick(step, { ...product, price_inr: null, custom: true }, document.querySelector(".other .bottle"));
+  }
+
   function startOver() {
     setShelf([]);
     setSkipped([]);
@@ -158,7 +179,7 @@ export default function App() {
     setLoading(true);
     setError("");
     try {
-      setRoutine(await generateRoutine(shelf, level));
+      setRoutine(await generateRoutine(shelf, customs, level));
       setView("week");
     } catch (e) {
       setError(e.message);
@@ -276,6 +297,11 @@ export default function App() {
                 <ProductCard key={p.id} product={p} picked={shelf.includes(p.id)}
                   onPick={(bottle) => pick(step, p, bottle)} />
               ))}
+              <button className="product other" onClick={() => setOtherFor(step)}>
+                <span className="art"><Bottle type={step.type} /></span>
+                <span className="name">My {step.label.toLowerCase()} isn't here</span>
+                <span className="brand">Paste its ingredient list and we'll add it</span>
+              </button>
             </div>
           </section>
         )}
@@ -283,10 +309,10 @@ export default function App() {
         {view === "week" && (routine ? (
           <>
             <button className="link" onClick={() => go("home")}>Change my products</button>
-            <Results routine={routine} shelf={shelf} level={level} />
+            <Results routine={routine} shelf={shelf} customs={customs} level={level} />
           </>
         ) : (
-          <section className="empty">
+          <section className="week-empty">
             <h1>Your week</h1>
             <p>{shelf.length
               ? "Your shelf is ready. Build your week to see it here."
@@ -315,6 +341,11 @@ export default function App() {
           Patch test new products and see a dermatologist for skin conditions.
         </footer>
       </main>
+
+      {otherFor && (
+        <OtherForm step={otherFor} ingredients={ingredients}
+          onAdd={(data) => addCustom(otherFor, data)} onClose={() => setOtherFor(null)} />
+      )}
 
       {bagOpen && (
         <div className="scrim" onClick={() => setBagOpen(false)}>
@@ -367,7 +398,10 @@ function ProductCard({ product, picked, onPick }) {
       {strengths.length > 0 && (
         <span className="strengths">{strengths.map((s) => <span key={s}>{s}</span>)}</span>
       )}
-      <span className="price">₹{product.price_inr}</span>
+      {product.custom && product.activeNames?.length > 0 && (
+        <span className="strengths">{product.activeNames.map((s) => <span key={s}>{s}</span>)}</span>
+      )}
+      <span className="price">{product.custom ? "Added by you" : `₹${product.price_inr}`}</span>
       {picked && <span className="tick">On your shelf</span>}
     </button>
   );

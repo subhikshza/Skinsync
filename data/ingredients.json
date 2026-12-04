@@ -107,9 +107,7 @@
     "id": "zinc-pca",
     "name": "Zinc PCA",
     "family": "none",
-    "aliases": [
-      "zinc"
-    ]
+    "aliases": []
   },
   {
     "id": "ceramides",
@@ -143,5 +141,13 @@
     "name": "Peptides",
     "family": "none",
     "aliases": []
+  },
+  {
+    "id": "alpha-arbutin",
+    "name": "Alpha Arbutin",
+    "family": "none",
+    "aliases": [
+      "alpha-arbutin"
+    ]
   }
 ]
