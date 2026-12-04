@@ -163,3 +163,51 @@ def test_retinal_eye_cream_is_night_only_and_kept_away_from_acids():
         types = [s.type for s in d.pm]
         if "eye_cream" in types and "moisturizer" in types:
             assert types.index("eye_cream") < types.index("moisturizer")
+
+
+def test_salicylic_face_wash_with_retinol_is_relaxed_because_it_washes_off():
+    found = detect_conflicts(shelf(RETINOL, "dotkey-cica-calming-face-wash"), catalog)
+    assert found and all(c.severity == "info" and c.wash_off for c in found)
+
+
+def test_vitamin_c_of_unknown_form_still_counts_as_vitamin_c():
+    sun = catalog.products["foxtale-glow-sunscreen-vitc-niacinamide"]
+    assert "vitamin_c" in catalog.families_of(sun)
+
+
+def test_hidden_acids_in_names_that_do_not_say_acid():
+    fam = lambda pid: catalog.families_of(catalog.products[pid])
+    assert {"aha", "bha"} <= fam("minimalist-tranexamic-3-serum")
+    assert "aha" in fam("dotkey-mango-detan-face-wash")
+    assert "bha" in fam("minimalist-pha-3-toner")
+
+
+def test_peel_and_retinoid_cream_are_night_treatments_on_different_nights():
+    peel, cream = "minimalist-aha-pha-bha-32-peel", "minimalist-granactive-retinoid-2-cream"
+    r = build_week(shelf(peel, cream, SUNSCREEN, MOISTURIZER), "beginner", catalog)
+    assert not days_with(r, peel, "am") and not days_with(r, cream, "am")
+    assert not set(days_with(r, peel, "pm")) & set(days_with(r, cream, "pm"))
+
+
+def test_wishcare_and_dermaco_label_checks():
+    fam = lambda pid: catalog.families_of(catalog.products[pid])
+    # TXA shot hides glycolic + lactic acid, so it is a night product.
+    assert "aha" in fam("wishcare-txa-dark-spot-shot")
+    r = build_week(shelf("wishcare-txa-dark-spot-shot", SUNSCREEN, MOISTURIZER), "beginner", catalog)
+    assert not days_with(r, "wishcare-txa-dark-spot-shot", "am")
+    # Brand page shows no AHA in the NMF gel (citric acid is only a buffer).
+    assert "aha" not in fam("wishcare-213-nmf-water-gel")
+    # Retinoid serums with a minor vitamin C antioxidant stay night-only retinoids.
+    assert fam("dermaco-0-3-retinol-serum") == {"retinoid"}
+    assert fam("wishcare-cellular-reset-retinal-shot") == {"retinoid", "niacinamide"}
+    # Derma Co peel is a treatment with both acid families.
+    assert {"aha", "bha"} <= fam("dermaco-30-aha-2-bha-peel")
+
+
+def test_plum_hyphen_vilvah_label_checks():
+    fam = lambda pid: catalog.families_of(catalog.products[pid])
+    assert fam("plum-1-retinol-bakuchiol-serum") == {"retinoid"}       # retinyl palmitate
+    assert "aha" in fam("plum-green-tea-night-gel")                    # glycolic in a night gel
+    assert "retinoid" not in fam("hyphen-double-shot-radiance-serum")  # bakuchiol is not a retinoid
+    assert {"aha", "bha"} <= fam("hyphen-aha-bha-exfoliating-cleanser")
+    assert fam("vilvah-rose-water-toner") == set()

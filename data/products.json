@@ -256,7 +256,7 @@
       "hyaluronic-acid",
       "ceramides"
     ],
-    "source_url": "https://thedermaco.com/collections/skin-care"
+    "source_url": "https://thedermaco.com/products/oil-free-daily-face-moisturizer-with-hyaluronic-acid-ceramides-multivitamins-for-non-greasy-hydrated-skin-100g"
   },
   {
     "id": "dotkey-vitamin-c-e-sunscreen",
@@ -446,9 +446,1543 @@
     "price_inr": 399,
     "actives": [
       "niacinamide",
+      "zinc-pca",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.mywishcare.com/products/oil-free-moisturizer-for-oily-skin",
+    "note": "2% niacinamide, 1% zinc PCA, 3% NMF. Brand page checked: no AHA (citric acid only as a buffer). Survey: 2 users."
+  },
+  {
+    "id": "cetaphil-gentle-skin-cleanser",
+    "name": "Gentle Skin Cleanser",
+    "brand": "Cetaphil",
+    "brand_origin": "CH",
+    "type": "cleanser",
+    "price_inr": 459,
+    "actives": [
+      "niacinamide",
+      "panthenol"
+    ],
+    "source_url": "https://pharmeasy.in/health-care/products/cetaphil-gentle-skin-cleanser-125ml-11064",
+    "note": "MRP for 125 ml. Soap-free; vitamin B3 and pro-vitamin B5. Survey: 1 named, 3 more wrote just \"Cetaphil\"."
+  },
+  {
+    "id": "cetaphil-moisturising-lotion",
+    "name": "Moisturising Lotion",
+    "brand": "Cetaphil",
+    "brand_origin": "CH",
+    "type": "moisturizer",
+    "price_inr": 789,
+    "actives": [
+      "niacinamide",
+      "panthenol"
+    ],
+    "source_url": "https://www.nykaa.com/product/p/12999624",
+    "note": "MRP for 118 ml. Avocado oil, vitamin E, B3 and B5. Survey: 1 user."
+  },
+  {
+    "id": "foxtale-glow-sunscreen-vitc-niacinamide",
+    "name": "Glow Sunscreen SPF 50 with Vitamin C & Niacinamide",
+    "brand": "Foxtale",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 349,
+    "actives": [
+      "vitamin-c-unspecified",
+      "niacinamide"
+    ],
+    "source_url": "https://www.nykaa.com/product/p/19140681",
+    "note": "MRP for 50 ml. Form and strength of vitamin C not stated on the pages found. Survey: 1 named, 1 more wrote just \"Foxtale\"."
+  },
+  {
+    "id": "himalaya-vitamin-c-orange-face-wash",
+    "name": "Brightening Vitamin C Orange Face Wash",
+    "brand": "Himalaya",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 220,
+    "actives": [
+      "vitamin-c-unspecified",
+      "niacinamide"
+    ],
+    "source_url": "https://himalayawellness.in/products/himalaya-brightening-vitamin-c-orange-face-wash",
+    "note": "MRP for 100 ml from BigBasket; brand page shows the smaller pack. Survey: 1 named, 2 more wrote just \"Himalaya\"."
+  },
+  {
+    "id": "chemist-at-play-7-aha-toner",
+    "name": "Gentle Exfoliating Face Toner (7% AHA + 3% Niacinamide)",
+    "brand": "Chemist at Play",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 449,
+    "actives": [
+      "glycolic-acid",
+      "mandelic-acid",
+      "lactic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://innovist.com/products/glycolic-acid-face-toner-for-gentle-exfoliation-skin-hydration",
+    "note": "MRP for 150 ml. 7% AHAs are glycolic, mandelic and lactic acid. Survey: 1 user."
+  },
+  {
+    "id": "dermaco-1-kojic-acid-face-wash",
+    "name": "1% Kojic Acid Face Wash",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 329,
+    "actives": [
+      "kojic-acid",
+      "niacinamide",
+      "alpha-arbutin"
+    ],
+    "source_url": "https://thedermaco.com/products/1-kojic-acid-face-wash-with-niacinamide-alpha-arbutin-for-dark-spots-pigmentation-100ml",
+    "note": "Survey: 1 user."
+  },
+  {
+    "id": "dotkey-cica-calming-face-wash",
+    "name": "Cica Calming Blemish Clearing Face Wash (2% Salicylic + Green Tea)",
+    "brand": "Dot & Key",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 249,
+    "actives": [
+      "salicylic-acid"
+    ],
+    "source_url": "https://www.dotandkey.com/collections/salicylic-acid-skin-care",
+    "note": "MRP for 100 ml. Also cica, green tea and zinc. Survey: 1 user."
+  },
+  {
+    "id": "plum-2-niacinamide-rice-water-gel",
+    "name": "2% Niacinamide & Rice Water Brightening Gel Moisturizer",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 549,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://plumgoodness.com/products/thinkderma-2-niacinamide-rice-water-clear-moisture-gel-cream-all-day-non-greasy-moisturizer-fades-blemishes-brightens-skin-3-matmarine-for-oil-control-lightweight-non-sticky-100-vegan",
+    "note": "MRP for 50 g. Survey: 1 user."
+  },
+  {
+    "id": "pilgrim-10-vitamin-c-serum",
+    "name": "10% Vitamin C Face Serum (with 5% Niacinamide)",
+    "brand": "Pilgrim",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 645,
+    "actives": [
+      "ethyl-ascorbic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://discoverpilgrim.com/products/10-vitamin-c-face-serum-for-daily-brightness-2",
+    "note": "MRP for 30 ml. Vitamin C is 3-O-ethyl ascorbic acid. Survey: 1 user."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-marula-5-moisturizer",
+    "name": "Marula Oil 5% Face Moisturizer",
+    "brand": "Minimalist",
+    "type": "moisturizer",
+    "price_inr": 299,
+    "actives": [
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/marula-05-moisturizer",
+    "note": "5% marula oil, vitamin F and E. This is the \"Minimalist marula oil\" from the survey."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-niacinamide-5-serum",
+    "name": "Niacinamide 5% Face Serum",
+    "brand": "Minimalist",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "niacinamide",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/niacinamide-5-hyaluronic-acid-1"
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-vitamin-c-e-ferulic-16-serum",
+    "name": "Vitamin C + E + Ferulic 16% Face Serum",
+    "brand": "Minimalist",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "ethyl-ascorbic-acid"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/vitamin-c-e-ferulic-16",
+    "note": "15% ethyl ascorbic acid plus 1% vitamin E and ferulic acid."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-light-fluid-spf50",
+    "name": "Light Fluid SPF 50 Sunscreen",
+    "brand": "Minimalist",
+    "type": "sunscreen",
+    "price_inr": 349,
+    "actives": [],
+    "source_url": "https://beminimalist.co/collections/all-products/products/light-fluid-spf-50-sunscreen",
+    "note": "No actives besides UV filters."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-pha-3-toner",
+    "name": "Polyhydroxy Acid (PHA) 3% Face Toner",
+    "brand": "Minimalist",
+    "type": "toner",
+    "price_inr": 399,
+    "actives": [
+      "gluconolactone",
+      "salicylic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/pha-3-biotic-toner",
+    "note": "Also contains salicylic acid (no % given), so it counts as a BHA product. PHA itself has no clash rule yet."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-b12-repair-5-5-moisturizer",
+    "name": "B12 + Repair Complex 5.5% Face Moisturizer",
+    "brand": "Minimalist",
+    "type": "moisturizer",
+    "price_inr": 299,
+    "actives": [
+      "ceramides",
+      "panthenol"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/vitamin-b12-repair-complex-5-5-face-moisturizer",
+    "note": "Five ceramides, vitamin B12 and B5."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-aha-pha-bha-32-peel",
+    "name": "AHA PHA BHA 32% Face Peel",
+    "brand": "Minimalist",
+    "type": "treatment",
+    "price_inr": 699,
+    "actives": [
+      "glycolic-acid",
+      "lactic-acid",
+      "mandelic-acid",
+      "gluconolactone",
+      "salicylic-acid"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/aha-25-pha-5-bha-2",
+    "note": "25% AHA, 5% PHA, 2% BHA. Brand says once every 2 weeks at first, then weekly, at night."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-alpha-lipoic-glycolic-7-cleanser",
+    "name": "Alpha Lipoic + Glycolic 7% Cleanser",
+    "brand": "Minimalist",
+    "type": "cleanser",
+    "price_inr": 399,
+    "actives": [
+      "glycolic-acid",
+      "panthenol"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/alpha-lipoic-glycolic-07-cleanser",
+    "note": "7% alpha lipoic and glycolic acid combined."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-aquaporin-booster-5-cleanser",
+    "name": "Aquaporin Booster 5% Cleanser",
+    "brand": "Minimalist",
+    "type": "cleanser",
+    "price_inr": 299,
+    "actives": [
+      "lactic-acid",
+      "hyaluronic-acid",
+      "panthenol"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/aquaporin-booster-05-cleanser",
+    "note": "Contains lactic acid (no % given), an AHA."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-tranexamic-3-serum",
+    "name": "Tranexamic 3% Face Serum",
+    "brand": "Minimalist",
+    "type": "serum",
+    "price_inr": 649,
+    "actives": [
+      "tranexamic-acid",
+      "mandelic-acid",
+      "salicylic-acid",
+      "niacinamide",
+      "alpha-arbutin"
+    ],
+    "source_url": "https://beminimalist.co/collections/all-products/products/tranexamic-3-hpa",
+    "note": "Also 3% mandelic acid (AHA) and 0.3% salicylic acid (BHA), not in the name."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "minimalist-granactive-retinoid-2-cream",
+    "name": "Granactive Retinoid 2% Face Cream",
+    "brand": "Minimalist",
+    "type": "treatment",
+    "price_inr": 699,
+    "actives": [
+      "hydroxypinacolone-retinoate",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://beminimalist.co/products/retinol-2",
+    "note": "Night cream with 2% granactive retinoid. MRP from Nykaa and 1mg."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "dotkey-strawberry-bright-niacinamide-face-wash",
+    "name": "Strawberry Bright Niacinamide Gel Face Wash",
+    "brand": "Dot & Key",
+    "type": "cleanser",
+    "price_inr": 249,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://www.dotandkey.com/products/strawberry-bright-niacinamide-gel-face-wash",
+    "note": "No niacinamide % on the page. Probably the survey's \"Dot & Key 10% niacinamide face wash\"; the 10% belongs to the matching serum."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "dotkey-vitamin-c-e-gel-face-wash",
+    "name": "Vitamin C + E Gel Face Wash",
+    "brand": "Dot & Key",
+    "type": "cleanser",
+    "price_inr": 375,
+    "actives": [
+      "sodium-ascorbyl-phosphate",
+      "niacinamide"
+    ],
+    "source_url": "https://www.dotandkey.com/products/vitamin-c-e-gel-facewash",
+    "note": "Sodium ascorbyl phosphate is the only named vitamin C form."
+  },
+  {
+    "brand_origin": "IN",
+    "id": "dotkey-mango-detan-face-wash",
+    "name": "Mango Detan Gel Face Wash",
+    "brand": "Dot & Key",
+    "type": "cleanser",
+    "price_inr": 249,
+    "actives": [
+      "glycolic-acid",
+      "lactic-acid",
+      "niacinamide",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.dotandkey.com/products/mango-face-wash",
+    "note": "Contains glycolic and lactic acid (AHAs), not in the name."
+  },
+  {
+    "id": "wishcare-azelaic-10-skin-rescue-shot",
+    "name": "10% Azelaic Acid Skin Rescue Shot",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 699,
+    "actives": [
+      "azelaic-acid",
+      "niacinamide",
+      "zinc-pca",
+      "hyaluronic-acid",
+      "ceramides"
+    ],
+    "source_url": "https://www.mywishcare.com/products/azelaic-acid-serum-cream",
+    "note": "Cream-serum texture; used AM or PM."
+  },
+  {
+    "id": "wishcare-cellular-reset-retinal-shot",
+    "name": "Cellular Reset 0.1% Retinal Shot",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 699,
+    "actives": [
+      "retinal",
+      "niacinamide",
+      "ceramides",
+      "peptides"
+    ],
+    "source_url": "https://www.mywishcare.com/products/retinal-retinol-serum",
+    "note": "Full list also has a small amount of ascorbic acid as an antioxidant; not counted as a vitamin C step."
+  },
+  {
+    "id": "wishcare-txa-dark-spot-shot",
+    "name": "Advanced Dark Spot Correcting TXA Shot",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 699,
+    "actives": [
+      "tranexamic-acid",
+      "alpha-arbutin",
+      "niacinamide",
+      "glycolic-acid",
+      "lactic-acid"
+    ],
+    "source_url": "https://www.mywishcare.com/products/serum-for-reducing-pigmentation-on-face",
+    "note": "3% TXA, 2% alpha arbutin, 10% niacinamide. Hidden AHAs: glycolic and lactic acid in the full list."
+  },
+  {
+    "id": "wishcare-super-bright-vitamin-c16-serum",
+    "name": "Super Bright Vitamin C16 Serum",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 699,
+    "actives": [
+      "l-ascorbic-acid",
+      "ethyl-ascorbic-acid",
+      "niacinamide",
+      "kojic-acid",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.mywishcare.com/products/super-bright-vitamin-c16-serum",
+    "note": "10% vitamin C, 4% niacinamide, 1% kojic acid, 0.5% ferulic. Lactic acid is the last ingredient (pH adjuster), not counted."
+  },
+  {
+    "id": "wishcare-2-salicylic-face-wash",
+    "name": "2% Salicylic Acid Face Wash",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 399,
+    "actives": [
+      "salicylic-acid",
+      "lactic-acid",
+      "glycolic-acid"
+    ],
+    "source_url": "https://www.mywishcare.com/products/salicylic-acid-face-wash"
+  },
+  {
+    "id": "wishcare-311-barrier-bounce-moisturizer",
+    "name": "3:1:1 Barrier Bounce Moisturizer",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 399,
+    "actives": [
+      "ceramides",
+      "niacinamide",
+      "peptides"
+    ],
+    "source_url": "https://www.mywishcare.com/products/barrier-repair-moisturizer-for-dry-skin"
+  },
+  {
+    "id": "wishcare-niacinamide-oil-balance-spf50",
+    "name": "Niacinamide Oil Balance Fluid Sunscreen SPF 50 PA++++",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 499,
+    "actives": [
+      "niacinamide",
+      "zinc-pca",
+      "ceramides",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.mywishcare.com/products/niacinamide-oil-balance-fluid-spf-50-sunscreen",
+    "note": "5% niacinamide."
+  },
+  {
+    "id": "wishcare-vitamin-c-glow-milk-spf50",
+    "name": "Vitamin C Pure Glow Milk Sunscreen SPF 50 PA++++",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 499,
+    "actives": [
+      "ethyl-ascorbic-acid",
+      "niacinamide",
+      "kojic-acid",
+      "ceramides",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.mywishcare.com/products/vitamin-c-pure-glow-milk-spf-50-sunscreen",
+    "note": "2% vitamin C."
+  },
+  {
+    "id": "wishcare-daily-tinted-fluid-spf50",
+    "name": "Daily Tinted Fluid Sunscreen SPF 50 PA++++",
+    "brand": "Wishcare",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 599,
+    "actives": [
+      "niacinamide",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.mywishcare.com/products/tinted-sunscreen",
+    "note": "12 shades."
+  },
+  {
+    "id": "dermaco-10-vitamin-c-niacinamide-serum",
+    "name": "10% Vitamin C Face Serum with 5% Niacinamide & Hyaluronic Acid",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 699,
+    "actives": [
+      "ethyl-ascorbic-acid",
+      "l-ascorbic-acid",
+      "niacinamide",
+      "hyaluronic-acid",
+      "gluconolactone"
+    ],
+    "source_url": "https://thedermaco.com/products/10-vitamin-c-face-serum-with-niacinamide-hyaluronic-acid-for-skin-radiance-30ml"
+  },
+  {
+    "id": "dermaco-2-kojic-acid-serum",
+    "name": "2% Kojic Acid Face Serum with 1% Alpha Arbutin & Niacinamide",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "kojic-acid",
+      "alpha-arbutin",
+      "niacinamide",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://thedermaco.com/products/2-kojic-acid-face-serum-with-1-alpha-arbutin-niacinamide-30-ml"
+  },
+  {
+    "id": "dermaco-2-salicylic-acid-serum",
+    "name": "2% Salicylic Acid Face Serum",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 549,
+    "actives": [
+      "salicylic-acid",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://thedermaco.com/products/2-salicylic-acid-serum"
+  },
+  {
+    "id": "dermaco-5-niacinamide-daily-serum",
+    "name": "5% Niacinamide Daily Face Serum with Alpha Arbutin & Multivitamin",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 499,
+    "actives": [
+      "niacinamide",
+      "alpha-arbutin",
       "zinc-pca"
     ],
-    "source_url": "https://www.nykaa.com/wishcare-2-1-3-nmf-water-gel-moisturizer-for-oily-sensitive-skin-oil-free-controls-oil-hydrates/p/23106820",
-    "note": "2% niacinamide, 1% zinc PCA, 3% NMF. No brand page found; one database lists an AHA, so check the label. Survey: 2 users."
+    "source_url": "https://thedermaco.com/products/5-niacinamide-daily-face-serum-with-alpha-arbutin-multivitamin-30ml",
+    "note": "Trace ascorbyl palmitate in the multivitamin blend; not counted."
+  },
+  {
+    "id": "dermaco-0-3-retinol-serum",
+    "name": "0.3% Retinol Serum",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 799,
+    "actives": [
+      "retinol"
+    ],
+    "source_url": "https://thedermaco.com/products/0-3-retinol-serum",
+    "note": "Also has tetrahexyldecyl ascorbate (a vitamin C ester). Recorded as a note so the serum stays a night product."
+  },
+  {
+    "id": "dermaco-30-aha-2-bha-peel",
+    "name": "30% AHA + 2% BHA Peeling Solution",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "treatment",
+    "price_inr": 699,
+    "actives": [
+      "glycolic-acid",
+      "lactic-acid",
+      "mandelic-acid",
+      "salicylic-acid",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://thedermaco.com/products/30-aha-2-bha-peeling-solution",
+    "note": "10% glycolic, 10% lactic, 10% mandelic, 2% salicylic. Brand: evenings only, at most twice a week, 10 minutes, then rinse."
+  },
+  {
+    "id": "dermaco-hyaluronic-matte-sunscreen",
+    "name": "1% Hyaluronic Sunscreen Oil-Free Matte Gel SPF 50 PA++++",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 499,
+    "actives": [
+      "hyaluronic-acid",
+      "niacinamide",
+      "zinc-pca"
+    ],
+    "source_url": "https://thedermaco.com/products/1-hyaluronic-sunscreen-oil-free-gel-50-g"
+  },
+  {
+    "id": "dermaco-1-salicylic-moisturizer",
+    "name": "1% Salicylic Acid Oil-Free Moisturizer",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 349,
+    "actives": [
+      "salicylic-acid",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://thedermaco.com/products/1-salicylic-acid-oil-free-moisturizer-for-face-with-oat-extract-50g"
+  },
+  {
+    "id": "dermaco-5-vitamin-c-moisturizer",
+    "name": "5% Vitamin C Oil-Free Daily Face Moisturizer",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 349,
+    "actives": [
+      "ethyl-ascorbic-acid"
+    ],
+    "source_url": "https://thedermaco.com/products/5-vitamin-c-oil-free-daily-face-moisturizer-for-skin-radiance-100g"
+  },
+  {
+    "id": "dermaco-5-nia-ceramide-moisturizer",
+    "name": "5% Nia-Ceramide Daily Hydrating Moisturizer",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 449,
+    "actives": [
+      "niacinamide",
+      "ceramides",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://thedermaco.com/products/5-nia-ceramide-daily-hydrating-moisturizer-100g",
+    "note": "2% ceramides. Tiny amounts of retinoyl and ascorbyl hyaluronates; not counted."
+  },
+  {
+    "id": "dermaco-5-cica-glow-moisturizer",
+    "name": "5% Cica-Glow Daily Face Moisturizer",
+    "brand": "The Derma Co",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 349,
+    "actives": [
+      "alpha-arbutin",
+      "tranexamic-acid"
+    ],
+    "source_url": "https://thedermaco.com/products/5-cica-glow-daily-face-moisturizer-with-alpha-arbutin-tranexamic-acid-50-g"
+  },
+  {
+    "id": "plum-green-tea-pore-cleansing-face-wash",
+    "name": "Green Tea Pore Cleansing Face Wash",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 380,
+    "actives": [
+      "glycolic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/green-tea-pore-cleansing-face-wash"
+  },
+  {
+    "id": "plum-1-salicylic-gentle-gel-face-wash",
+    "name": "1% Salicylic Acid Clearly Gentle Gel Face Wash",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 325,
+    "actives": [
+      "salicylic-acid",
+      "panthenol"
+    ],
+    "source_url": "https://plumgoodness.com/products/1-salicylic-acid-clearly-gentle-gel-face-wash-for-acne-prone-skin"
+  },
+  {
+    "id": "plum-1-salicylic-foaming-face-wash",
+    "name": "1% Encapsulated Salicylic Acid Foaming Face Wash",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 345,
+    "actives": [
+      "salicylic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://plumgoodness.com/products/salicylic-acid-foaming-facewash",
+    "note": "A little glycolic acid near the end of the list; not counted."
+  },
+  {
+    "id": "plum-2-niacinamide-rice-water-face-wash",
+    "name": "2% Niacinamide & Rice Water Face Wash",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 395,
+    "actives": [
+      "niacinamide",
+      "hyaluronic-acid",
+      "panthenol"
+    ],
+    "source_url": "https://plumgoodness.com/products/2-niacinamide-rice-water-face-wash"
+  },
+  {
+    "id": "plum-vitamin-c-mandarin-face-wash",
+    "name": "Mandarin & Vitamin C Foaming Face Wash",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 375,
+    "actives": [
+      "ethyl-ascorbic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/vitamin-c-foaming-face-wash"
+  },
+  {
+    "id": "plum-saffron-papaya-face-wash",
+    "name": "Saffron & Papaya Glow Bright Face Wash",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 299,
+    "actives": [
+      "niacinamide",
+      "panthenol"
+    ],
+    "source_url": "https://plumgoodness.com/products/saffron-papaya-glow-bright-face-wash"
+  },
+  {
+    "id": "plum-cerasense-face-wash",
+    "name": "CeraSense Hydrating Face Wash with Ceramides",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 375,
+    "actives": [
+      "ceramides",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/cerasense-barrier-care-face-wash-with-acai-1-nmf-2-100-ml"
+  },
+  {
+    "id": "plum-goji-glycolic-5-toner",
+    "name": "Goji Berry & 5% Glycolic Acid Exfoliating Toner",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 499,
+    "actives": [
+      "glycolic-acid",
+      "alpha-arbutin"
+    ],
+    "source_url": "https://plumgoodness.com/products/goji-berry-glycolic-acid-5-exfoliating-toner-150-ml"
+  },
+  {
+    "id": "plum-3-niacinamide-rice-water-toner",
+    "name": "3% Niacinamide & Rice Water Toner",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 440,
+    "actives": [
+      "niacinamide",
+      "panthenol"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-niacinamide-toner-with-rice-water",
+    "note": "Survey: 1 user."
+  },
+  {
+    "id": "plum-1-5-vitamin-c-mandarin-toner",
+    "name": "1.5% Vitamin C & Mandarin Pore Tightening Toner",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 425,
+    "actives": [
+      "ethyl-ascorbic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/vitamin-c-toner-with-mandarin"
+  },
+  {
+    "id": "plum-bulgarian-rose-water-toner",
+    "name": "Bulgarian Valley Rose Water Toner",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 360,
+    "actives": [
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/bulgarian-valley-rose-water-toner-150-ml"
+  },
+  {
+    "id": "plum-cerasense-milky-toner",
+    "name": "CeraSense Milky Toner with Ceramides & Peptides",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 549,
+    "actives": [
+      "ceramides",
+      "peptides",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-cerasense-milky-toner-with-acai-1-nmf"
+  },
+  {
+    "id": "plum-10-niacinamide-rice-water-serum",
+    "name": "10% Niacinamide & Rice Water Face Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 659,
+    "actives": [
+      "niacinamide",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/10-niacinamide-face-serum-with-rice-water-for-clear-blemish-free-bright-skin-suits-all-skin-types-fragrance-free",
+    "note": "Survey: 1 user."
+  },
+  {
+    "id": "plum-5-niacinamide-rice-water-serum",
+    "name": "5% Niacinamide & Rice Water Face Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://plumgoodness.com/products/niacinamide-face-serum-with-rice-water-amino-acid-vegan-30-ml",
+    "note": "Lactic acid low in the list (pH adjuster); not counted."
+  },
+  {
+    "id": "plum-10-vitamin-c-calendula-serum",
+    "name": "10% Vitamin C & Calendula Glow Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 649,
+    "actives": [
+      "ethyl-ascorbic-acid",
+      "niacinamide",
+      "ceramides",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/calendula-10-vitamin-c-barrier-boosting-glow-serum"
+  },
+  {
+    "id": "plum-15-vitamin-c-mandarin-serum",
+    "name": "15% Vitamin C & Mandarin Glow Boost Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 790,
+    "actives": [
+      "ethyl-ascorbic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/vitamin-c-face-serum"
+  },
+  {
+    "id": "plum-2-alpha-arbutin-serum",
+    "name": "2% Alpha Arbutin & Hyaluronic Acid Tan Fading Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "alpha-arbutin",
+      "niacinamide",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-thinkderma-2-alpha-arbutin-hyaluronic-acid-face-serum-fades-tan-brightens-skin-controls-melanin-production-with-yuzu-lemon-licorice-fragrance-free-100-vegan-30-ml"
+  },
+  {
+    "id": "plum-2-salicylic-serum",
+    "name": "2% Encapsulated Salicylic Acid Face Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "salicylic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-thinkderma-2-encapsulated-salicylic-acid-face-serum-fights-active-acne-regulates-sebum-controls-oil-calms-soothes-inflammation-lightweight-quick-absorbing-100-vegan"
+  },
+  {
+    "id": "plum-1-retinol-bakuchiol-serum",
+    "name": "1% Retinol & Bakuchiol Face Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 550,
+    "actives": [
+      "retinyl-palmitate"
+    ],
+    "source_url": "https://plumgoodness.com/products/retinol-face-serum-with-bakuchiol",
+    "note": "The retinoid is retinyl palmitate, a mild retinol ester. Still night-only."
+  },
+  {
+    "id": "plum-retisync-retinal-serum",
+    "name": "RetiSync 0.05% Retinal Night Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 799,
+    "actives": [
+      "retinal",
+      "niacinamide",
+      "peptides"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-retisync-skin-firming-0-05-retinal-night-serum"
+  },
+  {
+    "id": "plum-2-hyaluronic-rose-serum",
+    "name": "Bulgarian Rose & 2% Hyaluronic Acid Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/hyaluronic-acid-face-serum-with-bulgarian-rose"
+  },
+  {
+    "id": "plum-cerasense-barrier-serum",
+    "name": "CeraSense Barrier Repair Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 699,
+    "actives": [
+      "ceramides",
+      "peptides",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/cerasense-barrier-repair-serum-for-dry-irritated-skin"
+  },
+  {
+    "id": "plum-black-rice-txa-jelly-serum",
+    "name": "10% Niacinamide & TXA Night Clarity Jelly Serum",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 299,
+    "actives": [
+      "niacinamide",
+      "tranexamic-acid",
+      "alpha-arbutin"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-black-rice-niacinamide-txa-10-night-clarity-jelly-serum"
+  },
+  {
+    "id": "plum-green-tea-oil-free-moisturizer",
+    "name": "Green Tea Oil-Free Moisturizer",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 470,
+    "actives": [
+      "niacinamide",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/green-tea-oil-free-moisturizer-for-oily-skin",
+    "note": "Willow bark extract is a plant extract, not salicylic acid; not counted."
+  },
+  {
+    "id": "plum-cerasense-moisturizer",
+    "name": "CeraSense Moisturizing Creme with Ceramides & Peptides",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 549,
+    "actives": [
+      "ceramides",
+      "peptides",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-cerasense-moisturizing-creme-with-acai-nmf-1"
+  },
+  {
+    "id": "plum-e-luminence-deep-moisturizing-creme",
+    "name": "E-Luminence Deep Moisturizing Creme",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 575,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://plumgoodness.com/products/e-luminence-deep-moisturizing-creme"
+  },
+  {
+    "id": "plum-resveratrol-vitamin-c-moisturizer",
+    "name": "1% Resveratrol & Vitamin C Youthful Glow Moisturizer",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 599,
+    "actives": [
+      "ethyl-ascorbic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/thinkderma-1-resveratrol-vitamin-c-youthful-glow-moisturizer-fights-signs-of-aging-enhances-collagen-production-boosts-glow-lightweight-quick-absorbing-100-vegan"
+  },
+  {
+    "id": "plum-1-vitamin-c-glow-gel-cream",
+    "name": "1% Vitamin C Ultra-Light Glow Gel Cream",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 549,
+    "actives": [
+      "ethyl-ascorbic-acid",
+      "alpha-arbutin",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-calendula-vitamin-c-1-ultra-light-glow-gel-cream-50ml-full-size"
+  },
+  {
+    "id": "plum-green-tea-night-gel",
+    "name": "Green Tea Renewed Clarity Night Gel",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 575,
+    "actives": [
+      "glycolic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/green-tea-renewed-clarity-night-gel",
+    "note": "Low-level glycolic acid; counted, so it stays a night product."
+  },
+  {
+    "id": "plum-sebaclear-mattifying-gel-creme",
+    "name": "SebaClear Mattifying Gel Creme",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 549,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://plumgoodness.com/products/sebacleartm-mattifying-gel-creme-with-matcha-sebacic-acid-50g-full-size"
+  },
+  {
+    "id": "plum-saffron-kumkumadi-spf35-moisturizer",
+    "name": "Saffron & Kumkumadi Glow Moisturizer SPF 35",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 449,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://plumgoodness.com/products/saffron-kumkumadi-oil-moisturizer",
+    "note": "Has SPF 35, but a dedicated SPF 50 sunscreen is still advised."
+  },
+  {
+    "id": "plum-cica-hyaluronic-spf50",
+    "name": "Cica & Hyaluronic Acid Aqua-Light SPF 50 PA++++",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 449,
+    "actives": [
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://plumgoodness.com/products/cica-hyaluronic-acid-spf-50-pa-sunscreen"
+  },
+  {
+    "id": "plum-green-tea-zinc-matte-spf50",
+    "name": "Green Tea & Zinc Super-Matte SPF 50 Gel",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 449,
+    "actives": [
+      "zinc-pca"
+    ],
+    "source_url": "https://plumgoodness.com/products/green-tea-zinc-super-matte-spf-50-sunscreen-gel-for-oily-acne-prone-skin-copy"
+  },
+  {
+    "id": "plum-3-niacinamide-tinted-spf50",
+    "name": "3% Niacinamide & Rice Water SPF 50 Sheer-Tinted Sunscreen",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 499,
+    "actives": [
+      "niacinamide",
+      "ceramides"
+    ],
+    "source_url": "https://plumgoodness.com/products/rice-water-3-niacinamide-sheer-tinted-sunscreen"
+  },
+  {
+    "id": "plum-2-niacinamide-hybrid-spf50",
+    "name": "2% Niacinamide & Rice Water SPF 50 PA++++ Hybrid Sunscreen",
+    "brand": "Plum",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 630,
+    "actives": [
+      "niacinamide",
+      "panthenol"
+    ],
+    "source_url": "https://plumgoodness.com/products/plum-2-niacinamide-rice-water-spf-50-pa-sunscreen-reduces-blemishes-brightens-skin-protects-from-uva-uvb-rays-fragrance-free-all-skin-types-100-vegan"
+  },
+  {
+    "id": "hyphen-rice-water-cleanser",
+    "name": "10% Fermented Rice Water Brightening Cleanser",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 299,
+    "actives": [
+      "sodium-ascorbyl-phosphate",
+      "glycolic-acid"
+    ],
+    "source_url": "https://letshyphen.com/products/rice-water-brightening-daily-cleanser",
+    "note": "1% vitamin C, 0.5% glycolic acid."
+  },
+  {
+    "id": "hyphen-aha-bha-exfoliating-cleanser",
+    "name": "Oil Control & Exfoliating Cleanser with 2% AHA BHA",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 299,
+    "actives": [
+      "salicylic-acid",
+      "glycolic-acid",
+      "lactic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://letshyphen.com/products/oil-control-daily-exfoliating-cleanser-gently-exfoliates-makes-skin-oil-free-100-ml"
+  },
+  {
+    "id": "hyphen-clarifying-acne-cleanser",
+    "name": "Clarifying Acne Cleanser with 2% Salicylic Acid",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 299,
+    "actives": [
+      "salicylic-acid",
+      "zinc-pca"
+    ],
+    "source_url": "https://letshyphen.com/products/hyphen-clarifying-acne-cleanser"
+  },
+  {
+    "id": "hyphen-ceramide-cream-cleanser",
+    "name": "Moisturizing Cream Cleanser with Ceramides",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 299,
+    "actives": [
+      "ceramides"
+    ],
+    "source_url": "https://letshyphen.com/products/moisturizing-creamy-cleanser-mildly-cleanses-non-drying-100ml"
+  },
+  {
+    "id": "hyphen-ceramide-milky-toner-essence",
+    "name": "Ceramides Milky Toner Essence with 5% Rice Water",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 495,
+    "actives": [
+      "ceramides",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://letshyphen.com/products/hydrating-ceramide-toner-essence"
+  },
+  {
+    "id": "hyphen-4-txa-dual-phase-serum",
+    "name": "Dual Phase De-pigmentation Serum with 4% Tranexamic Acid",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 599,
+    "actives": [
+      "tranexamic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://letshyphen.com/products/dual-phasic-advance-de-pigmentation-serum-30ml"
+  },
+  {
+    "id": "hyphen-10-vitamin-c-serum",
+    "name": "10% Vitamin C Serum with Vitamin E + Ferulic Acid",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 575,
+    "actives": [
+      "ethyl-ascorbic-acid",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://letshyphen.com/products/10-vitamin-c-serum-with-1-vitamin-e-ferulic-acid-clinically-tested"
+  },
+  {
+    "id": "hyphen-copper-peptide-serum",
+    "name": "10% Peptide with 2% Copper Peptide Face Serum",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 649,
+    "actives": [
+      "peptides"
+    ],
+    "source_url": "https://letshyphen.com/products/10-peptide-with-2-copper-peptide-face-serum-18ml",
+    "note": "Full ingredient list not shown on the brand page; actives taken from the product name."
+  },
+  {
+    "id": "hyphen-double-shot-radiance-serum",
+    "name": "Double Shot Radiance Lift Serum",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 649,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://letshyphen.com/products/double-shot-radiance-lift-serum",
+    "note": "Has bakuchiol, a plant extract and not a retinoid."
+  },
+  {
+    "id": "hyphen-3-txa-2-kojic-glow-serum",
+    "name": "Advanced Glow Serum with 3% Tranexamic Acid & 2% Kojic Acid",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 649,
+    "actives": [
+      "tranexamic-acid",
+      "kojic-acid",
+      "hyaluronic-acid",
+      "panthenol"
+    ],
+    "source_url": "https://letshyphen.com/products/advanced-de-pigmentation-serum"
+  },
+  {
+    "id": "hyphen-azelaic-salicylic-acne-serum",
+    "name": "Anti Acne Serum with 10% Azelaic Acid & 2% Salicylic Acid",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 649,
+    "actives": [
+      "azelaic-acid",
+      "salicylic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://letshyphen.com/products/acne-defence-daily-serum"
+  },
+  {
+    "id": "hyphen-golden-hour-glow-serum",
+    "name": "Golden Hour Glow Serum (5% Niacinamide, 1% Alpha Arbutin)",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 649,
+    "actives": [
+      "niacinamide",
+      "alpha-arbutin",
+      "ceramides",
+      "peptides",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://letshyphen.com/products/golden-hour-glow-face-serum",
+    "note": "Lactic acid in a small amount (pH adjuster); not counted."
+  },
+  {
+    "id": "hyphen-sos-recovery-cream",
+    "name": "SOS Recovery Cream (3% Panthenol & Madecassoside)",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 599,
+    "actives": [
+      "panthenol",
+      "ceramides",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://letshyphen.com/products/sos-recovery-cream-3-panthenol-medecassoside-for-repair-30g"
+  },
+  {
+    "id": "hyphen-melanoclear-brightening-moisturizer",
+    "name": "Brightening Moisturizer",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 499,
+    "actives": [
+      "niacinamide",
+      "ceramides"
+    ],
+    "source_url": "https://letshyphen.com/products/melanoclear-brightening-moisturizer-50-gm"
+  },
+  {
+    "id": "hyphen-barrier-repair-moisturizer",
+    "name": "Barrier Repair Moisturizer with 2% Ceramide-Peptide Complex",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 449,
+    "actives": [
+      "ceramides",
+      "peptides"
+    ],
+    "source_url": "https://letshyphen.com/products/barrier-care-cream-oily-skin"
+  },
+  {
+    "id": "hyphen-cica-exosomes-oil-free-moisturizer",
+    "name": "2% Cica Exosomes Oil-Free Moisturizer",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 425,
+    "actives": [
+      "niacinamide",
+      "panthenol",
+      "zinc-pca"
+    ],
+    "source_url": "https://letshyphen.com/products/oil-free-moisturizer"
+  },
+  {
+    "id": "hyphen-7-ceramide-pillow-cream",
+    "name": "7% Ceramides-NMF Rich Pillow Cream",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 449,
+    "actives": [
+      "ceramides",
+      "panthenol",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://letshyphen.com/products/ceramide-rich-pillow-cream"
+  },
+  {
+    "id": "hyphen-golden-hour-glow-moisturizer",
+    "name": "Brightening Moisturizer with 20% Kakadu Plum (Vit C)",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 449,
+    "actives": [
+      "ethyl-ascorbic-acid",
+      "niacinamide"
+    ],
+    "source_url": "https://letshyphen.com/products/golden-hour-glow-moisturizer"
+  },
+  {
+    "id": "hyphen-all-i-need-spf50",
+    "name": "All I Need Sunscreen SPF 50 PA++++",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 449,
+    "actives": [
+      "niacinamide",
+      "kojic-acid",
+      "ceramides"
+    ],
+    "source_url": "https://letshyphen.com/products/all-i-need-sunscreen-spf-50"
+  },
+  {
+    "id": "hyphen-ultra-light-water-spf50",
+    "name": "Ultra Light Water Sunscreen SPF 50 PA++++",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 549,
+    "actives": [
+      "niacinamide",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://letshyphen.com/products/ultra-light-water-sunscreen-spf-50-pa"
+  },
+  {
+    "id": "hyphen-fluid-cooling-spf50",
+    "name": "Fluid Cooling Sunscreen SPF 50 PA++++",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 499,
+    "actives": [
+      "niacinamide",
+      "panthenol"
+    ],
+    "source_url": "https://letshyphen.com/products/cooling-sunscreen"
+  },
+  {
+    "id": "hyphen-filter-shield-spf50",
+    "name": "Filter Shield Max Defence Sunscreen SPF 50 PA++++",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 499,
+    "actives": [],
+    "source_url": "https://letshyphen.com/products/filter-shield-max-defence-sunscreen-spf-50-pa-40ml"
+  },
+  {
+    "id": "hyphen-matte-max-spf70",
+    "name": "Matte Max Velvet Touch Sunscreen SPF 70+ PA++++",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 499,
+    "actives": [],
+    "source_url": "https://letshyphen.com/products/matte-max-velvet-touch-sunscreen-spf-70-pa"
+  },
+  {
+    "id": "hyphen-sun-milk-mineral-spf50",
+    "name": "Sun Milk 100% Mineral Sunscreen SPF 50 PA++++",
+    "brand": "Hyphen",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 649,
+    "actives": [],
+    "source_url": "https://letshyphen.com/products/sun-milk-100-mineral-sunscreen-spf-50-pa",
+    "note": "Full ingredient list not shown on the brand page."
+  },
+  {
+    "id": "vilvah-milk-powder-face-wash",
+    "name": "Milk Powder Face Wash",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 499,
+    "actives": [
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.vilvahstore.com/products/milk-powder-face-wash",
+    "note": "Papain enzyme for gentle exfoliation; not an acid."
+  },
+  {
+    "id": "vilvah-cream-face-wash-fragrance-free",
+    "name": "Cream Face Wash (Fragrance Free)",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 440,
+    "actives": [],
+    "source_url": "https://www.vilvahstore.com/products/cream-face-washfragrance-free",
+    "note": "Full ingredient list not shown on the brand page."
+  },
+  {
+    "id": "vilvah-honey-fix-face-wash",
+    "name": "Honey Fix Face Wash",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "cleanser",
+    "price_inr": 440,
+    "actives": [],
+    "source_url": "https://www.vilvahstore.com/products/honeyfix-facewash"
+  },
+  {
+    "id": "vilvah-milk-face-toner",
+    "name": "Milk Face Toner",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 499,
+    "actives": [
+      "glycolic-acid"
+    ],
+    "source_url": "https://www.vilvahstore.com/products/milk-face-toner"
+  },
+  {
+    "id": "vilvah-rose-water-toner",
+    "name": "Rose Water Facial Toner",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "toner",
+    "price_inr": 499,
+    "actives": [],
+    "source_url": "https://www.vilvahstore.com/products/rosewater-facial-toner"
+  },
+  {
+    "id": "vilvah-milk-drops-brightening-serum",
+    "name": "Milk Drops Brightening Serum",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "serum",
+    "price_inr": 640,
+    "actives": [
+      "alpha-arbutin",
+      "hyaluronic-acid"
+    ],
+    "source_url": "https://www.vilvahstore.com/products/milk-drops-face-brightening-serum"
+  },
+  {
+    "id": "vilvah-ultra-moisturising-cream",
+    "name": "Ultra Moisturising Cream",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 790,
+    "actives": [],
+    "source_url": "https://www.vilvahstore.com/products/ultra-moisturising-face-cream"
+  },
+  {
+    "id": "vilvah-aloe-vera-gel",
+    "name": "Aloe Vera Gel",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "moisturizer",
+    "price_inr": 390,
+    "actives": [],
+    "source_url": "https://www.vilvahstore.com/products/buy-aloevera-gel-for-face"
+  },
+  {
+    "id": "vilvah-under-eye-cream-advanced",
+    "name": "Under Eye Cream (Advanced)",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "eye_cream",
+    "price_inr": 595,
+    "actives": [
+      "niacinamide"
+    ],
+    "source_url": "https://www.vilvahstore.com/products/under-eye-cream-advanced",
+    "note": "Has bakuchiol, which is not a retinoid."
+  },
+  {
+    "id": "vilvah-skin-finish-spf50",
+    "name": "Skin Finish Sunscreen SPF 50 PA++++",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 599,
+    "actives": [
+      "niacinamide",
+      "hyaluronic-acid",
+      "panthenol"
+    ],
+    "source_url": "https://www.vilvahstore.com/products/skin-finish-sunscreen-spf-50-pa"
+  },
+  {
+    "id": "vilvah-melt-in-milk-spf50",
+    "name": "Melt-in-Milk Sunscreen SPF 50",
+    "brand": "Vilvah",
+    "brand_origin": "IN",
+    "type": "sunscreen",
+    "price_inr": 599,
+    "actives": [],
+    "source_url": "https://www.vilvahstore.com/products/melt-in-milk-natural-sunscreen-spf-50"
   }
 ]

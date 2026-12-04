@@ -149,5 +149,65 @@
     "aliases": [
       "alpha-arbutin"
     ]
+  },
+  {
+    "id": "kojic-acid",
+    "name": "Kojic Acid",
+    "family": "none",
+    "aliases": []
+  },
+  {
+    "id": "vitamin-c-unspecified",
+    "name": "Vitamin C (form not stated)",
+    "family": "vitamin_c",
+    "aliases": []
+  },
+  {
+    "id": "tranexamic-acid",
+    "name": "Tranexamic Acid",
+    "family": "none",
+    "aliases": []
+  },
+  {
+    "id": "gluconolactone",
+    "name": "Gluconolactone (PHA)",
+    "family": "none",
+    "aliases": [
+      "pha",
+      "polyhydroxy acid"
+    ]
+  },
+  {
+    "id": "hydroxypinacolone-retinoate",
+    "name": "Granactive Retinoid (Hydroxypinacolone Retinoate)",
+    "family": "retinoid",
+    "aliases": [
+      "granactive retinoid",
+      "hpr"
+    ]
+  },
+  {
+    "id": "sodium-ascorbyl-phosphate",
+    "name": "Sodium Ascorbyl Phosphate",
+    "family": "vitamin_c",
+    "aliases": [
+      "sap"
+    ]
+  },
+  {
+    "id": "azelaic-acid",
+    "name": "Azelaic Acid",
+    "family": "none",
+    "aliases": [
+      "azelaic"
+    ]
+  },
+  {
+    "id": "retinyl-palmitate",
+    "name": "Retinyl Palmitate",
+    "family": "retinoid",
+    "aliases": [
+      "vitamin a palmitate"
+    ]
   }
 ]

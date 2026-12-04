@@ -51,9 +51,9 @@ export default function OtherForm({ step, ingredients, onAdd, onClose }) {
   return (
     <div className="scrim" onClick={onClose}>
       <aside className="bag-panel other-panel" role="dialog" aria-modal="true"
-        aria-label={`Add your own ${step.label.toLowerCase()}`} onClick={(e) => e.stopPropagation()}>
+        aria-label={`Add your own ${(step.single || step.label).toLowerCase()}`} onClick={(e) => e.stopPropagation()}>
         <div className="bag-head">
-          <h2>Add your {step.label.toLowerCase()}</h2>
+          <h2>Add your {(step.single || step.label).toLowerCase()}</h2>
           <button className="link" onClick={onClose}>Close</button>
         </div>
 

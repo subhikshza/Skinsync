@@ -299,7 +299,7 @@ export default function App() {
               ))}
               <button className="product other" onClick={() => setOtherFor(step)}>
                 <span className="art"><Bottle type={step.type} /></span>
-                <span className="name">My {step.label.toLowerCase()} isn't here</span>
+                <span className="name">My {(step.single || step.label).toLowerCase()} isn't here</span>
                 <span className="brand">Paste its ingredient list and we'll add it</span>
               </button>
             </div>
