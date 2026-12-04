@@ -1,6 +1,6 @@
 # SkinSync — v1 Architecture
 
-_Last updated: 16 Nov 2026. Matches the code in `backend/` and `frontend/` as built in Phase 2, step 1._
+_Last updated: 16 Nov 2026. Matches the code as built in Phase 2, steps 1 (v1) and 2 (A1 Explain my routine)._
 
 **v1 in one line:** pick products from a small Indian-market catalogue, get the conflicts between them and a 7-day AM/PM routine that avoids those conflicts.
 
@@ -16,7 +16,8 @@ _Last updated: 16 Nov 2026. Matches the code in `backend/` and `frontend/` as bu
 | Data validation | Pydantic models (`models.py`) | A typo in a data file fails at startup, not in front of a user. | A little boilerplate. |
 | Storage | **JSON files in the repo**, loaded into memory at startup | Data is small, read-only and hand-curated. Git history shows every rule change. | No user accounts, no saved routines on the server, no writes. |
 | User state | Browser `localStorage` for the shelf | Keeps the shelf between visits with zero backend work. | Shelf does not follow the user to another device. |
-| Tests | pytest (18 tests) on the engine, scheduler and API | The core is pure functions: data in, data out. | No frontend tests in v1. |
+| AI (A1) | Google Gemini `gemini-3.1-flash-lite` over plain HTTP (`httpx`), key in `backend/.env` | Free tier, reads images too (for A2), no SDK needed. | Low free limits; the app must work without it, so there is a non-AI fallback. |
+| Tests | pytest (27 tests) on the engine, scheduler, API and the AI wrapper (faked Gemini) | The core is pure functions: data in, data out. | No frontend tests in v1. |
 | Deploy | Not deployed yet. Plan: Vercel (frontend) + Render free tier (backend) | Free, and a live link on a resume beats a GitHub link. | Render's free tier sleeps when idle. |
 
 **Why not a database in v1?** There is nothing to write. Three small read-only files do not need SQL. A database goes in when accounts and saved routines arrive.
@@ -229,6 +230,7 @@ All under `/api`. The server keeps no user state. Interactive docs at `/docs`.
 | GET | `/rules` | All conflict and timing rules with sources | none | `{conflicts, timing}` |
 | POST | `/conflicts/check` | Conflicts only, no schedule | `{product_ids}` | `Conflict[]` |
 | POST | `/routines/generate` | The main call | `{product_ids, level}` | `Routine` |
+| POST | `/routines/explain` | A1: the same routine explained in simple words | `{product_ids, level}` | `{explanation, source: "ai" or "fallback", fallback_reason, model}` |
 
 Errors: unknown product id returns 404 naming the bad id. Empty list or more than 15 products returns 422.
 
@@ -245,8 +247,10 @@ skinsync/
       models.py    Pydantic models
       engine.py    Catalog (loads data) + detect_conflicts
       scheduler.py build_week
-    tests/         test_engine.py (18 tests)
+      explain.py   A1: facts, Gemini call, guard, fallback
+    tests/         test_engine.py, test_explain.py (27 tests)
     requirements.txt
+    .env.example   copy to .env and add GEMINI_API_KEY
   frontend/
     src/           App.jsx, api.js, styles.css, main.jsx
   docs/            PHASE1_RESEARCH.md, ARCHITECTURE.md
@@ -256,11 +260,29 @@ skinsync/
 
 ---
 
-## 8. Not in v1
+## 8. A1: Explain my routine
 
-Login, database, saved routines on the server, deployment, AI features (A1 explain, A2 label scan, planned next; A3 Q&A is "later"), product recommendations, skin-type personalisation, mobile app.
+```mermaid
+flowchart LR
+    R[Routine from build_week] --> F[build_facts<br/>plan as small JSON]
+    F --> K{API key set?}
+    K -- no --> FB[fallback_text<br/>plain explanation, no AI]
+    K -- yes --> G[call_gemini<br/>facts + system prompt]
+    G -- error or timeout --> FB
+    G --> C{guard_problem<br/>names an ingredient<br/>not in the facts?}
+    C -- yes --> FB
+    C -- no --> AI[AI explanation]
+    FB --> OUT[Response with source label]
+    AI --> OUT
+```
 
-## 9. Changes from the Phase 1 design
+The rule engine has already decided everything before the model is called. The model only rewords.
+
+## 9. Not built yet
+
+A2 label scan (next). Later: A3 Q&A over sources, deployment, login, database, saved routines, product recommendations, skin-type personalisation, mobile app.
+
+## 10. Changes from the Phase 1 design
 
 - The scheduler places actives **day by day** instead of first grouping them into "night groups". Same idea (a conflict graph and a greedy pass), but it also handles clashes across AM and PM and is easier to follow.
 - Added timing rules T3 (leave-on BHA limit) and T4 (vitamin C in the morning), and a weekly limit for AHAs, after finding sources.

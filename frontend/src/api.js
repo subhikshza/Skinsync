@@ -19,5 +19,7 @@ const post = (path, body) =>
 
 export const getProducts = () => request("/products");
 export const getRules = () => request("/rules");
+export const explainRoutine = (productIds, level) =>
+  post("/routines/explain", { product_ids: productIds, level });
 export const generateRoutine = (productIds, level) =>
   post("/routines/generate", { product_ids: productIds, level });

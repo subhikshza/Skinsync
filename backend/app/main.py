@@ -1,12 +1,19 @@
 """FastAPI app: thin routes that validate input and call the engine."""
+from pathlib import Path
 from typing import Optional
+
+from dotenv import load_dotenv
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from .engine import Catalog, detect_conflicts
+from .explain import explain
 from .models import Conflict, Product, RoutineRequest, Routine, Rules, ShelfRequest
 from .scheduler import build_week
+
+# Read GEMINI_API_KEY from backend/.env (a file that is never pushed to GitHub).
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 app = FastAPI(title="SkinSync API", version="1.0.0",
               description="Conflict checker and weekly routine builder. Not medical advice.")
@@ -69,3 +76,10 @@ def check_conflicts(body: ShelfRequest):
 @app.post("/api/routines/generate", response_model=Routine)
 def generate_routine(body: RoutineRequest):
     return build_week(pick(body.product_ids), body.level, catalog)
+
+
+@app.post("/api/routines/explain")
+def explain_routine(body: RoutineRequest):
+    """A1: the same routine, explained in simple words (AI, with a plain fallback)."""
+    routine = build_week(pick(body.product_ids), body.level, catalog)
+    return explain(routine, catalog)

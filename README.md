@@ -12,11 +12,13 @@ Pick the products you own. SkinSync finds the conflicts between them (for exampl
 - 30 products sold in India (25 from Indian brands), each with a source link
 - 7 conflict rules and 4 timing rules, each with a source
 - Beginner and regular levels (beginners get strong actives on fewer days)
+- Step-by-step routine builder: pick or skip each step, then see the plan one day at a time
 - A reasons table: why each product is on the days it is on
+- **Explain my week** (AI): Gemini rewords the finished plan in simple words. Rules decide, AI only explains. Works without a key too, with a standard explanation.
 
 ## Stack
 
-React + Vite · FastAPI + Pydantic · JSON data files · pytest
+React + Vite · FastAPI + Pydantic · JSON data files · Gemini API · pytest
 
 ## Run it
 
@@ -34,6 +36,10 @@ npm run dev                          # app at http://localhost:5173
 
 Tests: `cd backend && pytest`
 
+### Optional: turn on the AI explanation
+
+Copy `backend/.env.example` to `backend/.env` and add a free Gemini key from Google AI Studio. `backend/.env` is ignored by git, so the key is never pushed.
+
 ## Docs
 
 - [`docs/PHASE1_RESEARCH.md`](docs/PHASE1_RESEARCH.md): competitors, rules table, sources
@@ -42,4 +48,4 @@ Tests: `cd backend && pytest`
 
 ## Next
 
-A1: explain my routine in simple words (LLM). A2: scan a label photo. Later: Q&A over the sources.
+A2: scan a label photo. Later: Q&A over the sources.
