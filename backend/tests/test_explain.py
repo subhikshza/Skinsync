@@ -64,6 +64,7 @@ def test_facts_contain_only_the_plan(routine):
     facts = ex.build_facts(routine)
     assert len(facts["products"]) == len(IDS)
     assert set(facts) == {"level", "products", "conflicts", "warnings"}
+    assert {"brand", "step"} <= set(facts["products"][0])
 
 
 def test_fallback_covers_every_real_conflict_and_warning():
@@ -76,3 +77,19 @@ def test_explain_endpoint(monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     res = client.post("/api/routines/explain", json={"product_ids": IDS, "level": "beginner"})
     assert res.status_code == 200 and res.json()["source"] == "fallback"
+
+
+def test_ai_json_answer_is_split_into_sections(monkeypatch, routine):
+    reply = ('{"summary": "Your week keeps retinol and glycolic acid apart.", '
+             '"points": ["Your Minimalist serum is used at night on Mon, Wed and Fri."], '
+             '"heads_up": []}')
+    fake_gemini(monkeypatch, reply=reply)
+    out = ex.explain(routine, catalog)
+    assert out["source"] == "ai"
+    assert out["sections"]["points"] == ["Your Minimalist serum is used at night on Mon, Wed and Fri."]
+
+
+def test_fallback_has_no_rule_codes(routine):
+    s = ex.fallback_sections(routine)
+    assert s["summary"] and s["points"]
+    assert not any("(T1)" in p or "(R1)" in p for p in s["points"])

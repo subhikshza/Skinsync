@@ -208,7 +208,7 @@ export default function App() {
           ))}
         </div>
         <button className="bag" onClick={() => setBagOpen(true)} aria-label={`Your shelf: ${shelf.length} products`}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 9V6a3 3 0 0 1 6 0v3" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">{/* a little vanity shelf: tube, jar, dropper */}<path d="M2.5 20.5h19M4.5 20.5V9.5h4v11M5.5 9.5V7h2v2.5M10.5 20.5v-5.5h5v5.5M10 15h6v-2h-6zM18 20.5v-6a1.25 1.25 0 0 1 2.5 0v6M19.25 13.25V10.5M18.4 10.5h1.7" /></svg>
           <span key={shelf.length} className="count">{shelf.length}</span>
         </button>
       </nav>

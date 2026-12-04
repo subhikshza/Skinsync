@@ -55,7 +55,7 @@
       "type": "irritation",
       "severity": "medium",
       "resolution": "separate_slots",
-      "skip_if_wash_off": false,
+      "skip_if_wash_off": true,
       "explanation": "Vitamin C and retinoids together can cause redness. Vitamin C in the morning, retinoid at night.",
       "source_title": "British Skin Foundation: Which pharmaceutical skincare you shouldn't mix and why",
       "source_url": "https://www.britishskinfoundation.org.uk/which-pharmaceutical-skincare-you-shouldnt-mix-and-why"
@@ -67,7 +67,7 @@
       "type": "irritation",
       "severity": "medium",
       "resolution": "separate_slots",
-      "skip_if_wash_off": false,
+      "skip_if_wash_off": true,
       "explanation": "Vitamin C with AHAs can leave skin irritated, dry and flaky. Vitamin C in the morning, AHA at night.",
       "source_title": "British Skin Foundation: Which pharmaceutical skincare you shouldn't mix and why",
       "source_url": "https://www.britishskinfoundation.org.uk/which-pharmaceutical-skincare-you-shouldnt-mix-and-why"

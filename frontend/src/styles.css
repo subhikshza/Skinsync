@@ -214,3 +214,57 @@ details table { display: block; overflow-x: auto; }
   color: inherit;
   font-size: .95rem;
 }
+
+/* Week view: step type first, product second */
+.week-tools { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; }
+.tool-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--card); color: var(--plum);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font: inherit; font-size: .9rem; cursor: pointer; }
+.tool-btn:hover { border-color: var(--rose); }
+.tool-btn:focus-visible { outline: 3px solid var(--rose); outline-offset: 2px; }
+.tool-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.day-name { text-align: center; font-family: var(--display); font-weight: 400; font-size: 1.3rem; margin: 0 0 12px; }
+.slot ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.step-row { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center;
+  padding: 10px 0; border-top: 1px dashed var(--line); margin: 0 !important; }
+.step-row:first-child { border-top: 0; }
+.step-row .bottle { width: 30px; height: 44px; }
+.step-name { margin: 0; font-weight: 700; font-size: 1rem; color: var(--plum); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.step-name::before { counter-increment: step; content: counter(step) "."; color: var(--raspberry); }
+.step-product { margin: 2px 0 0 !important; font-size: .92rem; color: var(--ink); }
+.step-product .brand { color: var(--muted); font-size: .85rem; margin-right: 4px; }
+.tag { font-size: .72rem; font-weight: 600; color: var(--raspberry); background: var(--blush);
+  border: 1px solid #f6c3d4; border-radius: 999px; padding: 2px 8px; }
+@media (max-width: 700px) {
+  .day { grid-template-columns: 1fr; }
+  .week-tools { flex-wrap: nowrap; gap: 8px; }
+  .tool-btn { padding: 7px 12px; font-size: .82rem; }
+}
+
+/* Printing: one clean page with the whole week, nothing else. */
+.print-week { display: none; }
+@media print {
+  body { background: #fff !important; }
+  body > *:not(.print-week) { display: none !important; }
+  .print-week { display: block; color: #000; }
+  .print-week h1 { font-family: var(--display); font-size: 15pt; margin: 0 0 6pt; color: #24305e; }
+  .print-week table { font-size: 8pt; line-height: 1.25; border: 1px solid #999; }
+  .print-week th:first-child { width: 13%; }
+  .print-week th, .print-week td { border: 1px solid #bbb; padding: 3pt 5pt; }
+  .print-week tr { break-inside: avoid; }
+  .print-week ol { margin: 0; padding-left: 12pt; }
+  .print-week p { font-size: 9pt; color: #444; }
+  @page { size: A4 portrait; margin: 10mm; }
+}
+
+/* "Explain my week": a calm card instead of one long paragraph */
+.explain-card { text-align: left; max-width: 680px; margin: 0 auto; background: var(--card);
+  border: 1px solid var(--line); border-radius: 24px; padding: 22px 24px; }
+.explain-eyebrow { margin: 0 0 4px; font-size: .85rem; font-weight: 600; color: var(--raspberry); }
+.explain-summary { margin: 0 0 14px; font-family: var(--display); font-size: 1.25rem; line-height: 1.35; color: var(--plum); }
+.explain-points { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 10px; }
+.explain-points li { position: relative; padding-left: 26px; line-height: 1.5; }
+.explain-points li::before { content: ""; position: absolute; left: 4px; top: .45em; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--rose); box-shadow: 0 0 0 3px var(--petal); }
+.heads-up { background: var(--am); border-radius: 16px; padding: 12px 16px; margin-bottom: 12px; }
+.heads-up-title { margin: 0 0 4px; font-weight: 700; color: var(--medium); }
+.heads-up ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; line-height: 1.45; }

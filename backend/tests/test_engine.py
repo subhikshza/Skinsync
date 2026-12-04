@@ -211,3 +211,11 @@ def test_plum_hyphen_vilvah_label_checks():
     assert "retinoid" not in fam("hyphen-double-shot-radiance-serum")  # bakuchiol is not a retinoid
     assert {"aha", "bha"} <= fam("hyphen-aha-bha-exfoliating-cleanser")
     assert fam("vilvah-rose-water-toner") == set()
+
+
+def test_vitamin_c_face_wash_is_used_at_night_too():
+    # R5/R6 are about layering; a rinsed-off vitamin C wash doesn't layer with retinol.
+    wash, retinol = "himalaya-vitamin-c-orange-face-wash", "dermaco-0-3-retinol-serum"
+    r = build_week(shelf(wash, retinol, SUNSCREEN, MOISTURIZER), "beginner", catalog)
+    assert set(days_with(r, retinol, "pm")) <= set(days_with(r, wash, "pm"))
+    assert len(days_with(r, wash, "am")) == 7
