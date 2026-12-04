@@ -1,4 +1,5 @@
 """FastAPI app: thin routes that validate input and call the engine."""
+import os
 from pathlib import Path
 from typing import Optional
 
@@ -21,8 +22,11 @@ app = FastAPI(title="SkinSync API", version="1.0.0",
               description="Conflict checker and weekly routine builder. Not medical advice.")
 
 # The React app runs on a different address, so the browser needs CORS allowed.
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"],
-                   allow_headers=["*"])
+# In production ALLOWED_ORIGINS holds the site's address (comma-separated);
+# locally it is unset, so any origin is allowed.
+ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "*").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["GET", "POST"],
+                   allow_headers=["Content-Type"])
 
 catalog = Catalog()          # data files are read once, at startup
 

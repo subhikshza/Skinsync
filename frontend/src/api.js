@@ -1,8 +1,26 @@
 // All calls to the FastAPI server live here.
 const BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
+// Free hosting puts the server to sleep when nobody uses it; the first request
+// after that can take up to a minute. Network errors and 502/503/504 mean
+// "still waking up", so those are retried for about 90 seconds.
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function fetchWithWake(url, options) {
+  const deadline = Date.now() + 90_000;
+  for (;;) {
+    try {
+      const res = await fetch(url, options);
+      if (![502, 503, 504].includes(res.status) || Date.now() > deadline) return res;
+    } catch (err) {
+      if (Date.now() > deadline) throw err;
+    }
+    await sleep(3000);
+  }
+}
+
 async function request(path, options) {
-  const res = await fetch(`${BASE}/api${path}`, options);
+  const res = await fetchWithWake(`${BASE}/api${path}`, options);
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
     throw new Error(body.detail ? JSON.stringify(body.detail) : `Request failed (${res.status})`);

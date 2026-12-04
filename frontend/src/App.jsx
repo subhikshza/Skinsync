@@ -69,12 +69,14 @@ export default function App() {
   const [routine, setRoutine] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [waking, setWaking] = useState(false);  // shown if the server is slow to answer
   const [toast, setToast] = useState("");
   const [brand, setBrand] = useState("all");
   const [bagOpen, setBagOpen] = useState(false);
   const timer = useRef(null);
 
   useEffect(() => {
+    const slow = setTimeout(() => setWaking(true), 3000);
     Promise.all([getProducts(), getRules(), getIngredients()])
       .then(([p, r, ing]) => {
         setCatalogue(p);
@@ -83,7 +85,8 @@ export default function App() {
         // Drop saved ids that no longer exist (user-added ones live in the browser).
         setShelf((s) => s.filter((id) => id.startsWith("custom-") || p.some((x) => x.id === id)));
       })
-      .catch(() => setError("Could not reach the SkinSync server. Is the backend running?"));
+      .catch(() => setError("Could not reach the SkinSync server. Please refresh in a minute."))
+      .finally(() => { clearTimeout(slow); setWaking(false); });
   }, []);
 
   useEffect(() => save(SHELF_KEY, shelf), [shelf]);
@@ -212,6 +215,11 @@ export default function App() {
 
       <main className="page">
         {error && <p className="error" role="alert">{error}</p>}
+        {waking && (
+          <p className="waking" role="status">
+            Waking up the server… free hosting naps when no one is using it, so the first visit can take up to a minute.
+          </p>
+        )}
 
         {view === "home" && (
           <>
