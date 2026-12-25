@@ -1,6 +1,6 @@
 # SkinSync — v1 Architecture
 
-_Last updated: 16 Nov 2026. Matches the code as built in Phase 2, steps 1 (v1) and 2 (A1 Explain my routine)._
+_Historical design snapshot from 16 Nov 2026. Counts, deployment status, API shapes and some scheduling details below are outdated; see the README and current code for the implemented behavior._
 
 **v1 in one line:** pick products from a small Indian-market catalogue, get the conflicts between them and a 7-day AM/PM routine that avoids those conflicts.
 

@@ -31,7 +31,7 @@ class Product(BaseModel):
     brand: str
     brand_origin: str
     type: ProductType
-    price_inr: int
+    price_inr: Optional[int]
     actives: list[str]          # ingredient ids
     source_url: str
     note: Optional[str] = None
@@ -143,9 +143,17 @@ class PlanItem(BaseModel):
     reasons: list[str]
 
 
+class DuplicateActiveWarning(BaseModel):
+    ingredients: list[str]
+    products: list[str]
+    overlaps: list[str]
+    message: str
+
+
 class Routine(BaseModel):
     level: Level
     days: list[Day]
     plan: list[PlanItem]
     conflicts: list[Conflict]
     warnings: list[str]
+    duplicate_active_warnings: list[DuplicateActiveWarning] = Field(default_factory=list)

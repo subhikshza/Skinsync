@@ -124,6 +124,38 @@ def test_same_input_gives_same_output():
     assert build_week(ids, "beginner", catalog) == build_week(ids, "beginner", catalog)
 
 
+def test_duplicate_salicylic_serums_are_flagged_when_scheduled_together():
+    first, second = "dermaco-sali-cinamide-serum", "pilgrim-salicylic-niacinamide-serum"
+    result = client.post("/api/routines/generate", json={"product_ids": [first, second, SUNSCREEN]})
+    assert result.status_code == 200
+    body = result.json()
+    shared = [f"{day['day']} {slot.upper()}" for day in body["days"] for slot in ("am", "pm")
+              if {first, second} <= {item["product_id"] for item in day[slot]}]
+    assert shared
+    warning = next(w for w in body["warnings"] if "both list" in w)
+    assert "Salicylic Acid" in warning and all(day in warning for day in shared)
+    assert "do not necessarily mean" in warning
+    duplicate = next(d for d in body["duplicate_active_warnings"] if d["message"] == warning)
+    assert "Salicylic Acid" in duplicate["ingredients"]
+    assert duplicate["overlaps"] == shared
+    assert len(duplicate["products"]) == 2
+
+
+def test_duplicate_supporting_ingredients_do_not_trigger_warning():
+    result = build_week(shelf("dotkey-barrier-repair-moisturizer", "ponds-super-light-gel"),
+                        "beginner", catalog)
+    assert not any("both list" in w for w in result.warnings)
+
+
+def test_duplicate_active_is_not_flagged_when_products_are_on_different_days():
+    first = catalog.products["minimalist-retinol-03-serum"]
+    # A retinol plus AHA has an existing rule forcing different days; the AHA
+    # also lists retinol here to exercise overlap detection after scheduling.
+    acid = catalog.products[GLYCOLIC].model_copy(update={"actives": ["glycolic-acid", "retinol"]})
+    result = build_week([first, acid], "beginner", catalog)
+    assert not any("both list Retinol" in w for w in result.warnings)
+
+
 # ---------- API ----------
 
 def test_api_generate_and_errors():

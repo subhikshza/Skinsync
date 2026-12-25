@@ -84,7 +84,7 @@ export default function OtherForm({ step, ingredients, onAdd, onClose }) {
             <p><strong>{name}</strong>{brand && ` by ${brand}`}</p>
             {found.length ? (
               <>
-                <p>We found these. Untick anything that's wrong.</p>
+                <p>We found these tracked ingredients. Untick anything that's wrong and add any we missed. Other ingredients and incomplete lists are not checked.</p>
                 <ul className="found">
                   {found.map((m) => (
                     <li key={m.id}>
@@ -98,7 +98,7 @@ export default function OtherForm({ step, ingredients, onAdd, onClose }) {
                 </ul>
               </>
             ) : (
-              <p>We didn't find any of the actives we track. That's fine: it will be planned as a gentle, everyday product.</p>
+              <p>We couldn't identify any tracked ingredients. This does not mean the product is gentle or compatible. Check the full list and add any tracked ingredients we missed below. If none are confirmed, it will remain on your shelf but won't be scheduled.</p>
             )}
             {chosen.filter((id) => !found.some((m) => m.id === id)).map((id) => (
               <p key={id} className="added-by-hand">

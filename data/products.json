@@ -1984,5 +1984,45 @@
     "price_inr": 599,
     "actives": [],
     "source_url": "https://www.vilvahstore.com/products/melt-in-milk-natural-sunscreen-spf-50"
+  },
+  {
+    "id": "dotkey-watermelon-cooling-spf50",
+    "name": "Watermelon Cooling Sunscreen SPF 50+ PA++++",
+    "brand": "Dot & Key", "brand_origin": "IN", "type": "sunscreen", "price_inr": null,
+    "actives": ["hyaluronic-acid"],
+    "source_url": "https://www.dotandkey.com/products/watermelon-cooling-spf-50-face-sunscreen",
+    "note": "Brand ingredient list checked 2026-12-24; sodium hyaluronate. Brand notes the formula is transitioning; check the package."
+  },
+  {
+    "id": "aqualogica-glow-dewy-spf50",
+    "name": "Glow+ Dewy Gel Sunscreen SPF 50+ PA++++ (50 g)",
+    "brand": "Aqualogica", "brand_origin": "IN", "type": "sunscreen", "price_inr": null,
+    "actives": ["ethyl-ascorbic-acid", "niacinamide", "hyaluronic-acid", "ceramides", "panthenol"],
+    "source_url": "https://aqualogica.in/products/glow-dewy-sunscreen-50g",
+    "note": "Brand ingredient list checked 2026-12-24 for 50 g; formula and pack versions may differ."
+  },
+  {
+    "id": "drsheths-ceramide-vitamin-c-spf50",
+    "name": "Ceramide & Vitamin C Sunscreen SPF 50+ PA++++ (50 g)",
+    "brand": "Dr. Sheth's", "brand_origin": "IN", "type": "sunscreen", "price_inr": null,
+    "actives": ["ethyl-ascorbic-acid", "niacinamide", "hyaluronic-acid", "ceramides"],
+    "source_url": "https://www.drsheths.com/products/ceramide-vitamin-c-sunscreen-50g",
+    "note": "Brand ingredient list checked 2026-12-24 for 50 g; other sizes or versions may differ."
+  },
+  {
+    "id": "dermaco-sali-cinamide-serum",
+    "name": "Sali-Cinamide Anti-Acne Serum (2% Salicylic Acid + 5% Niacinamide)",
+    "brand": "The Derma Co", "brand_origin": "IN", "type": "serum", "price_inr": 599,
+    "actives": ["salicylic-acid", "niacinamide", "hyaluronic-acid"],
+    "source_url": "https://thedermaco.com/products/sali-cinamide-anti-acne-serum-with-2-salicylic-acid-5-niacinamide-30ml",
+    "note": "Brand ingredient list and 30 ml MRP checked 2026-12-24; upgraded DPF formula."
+  },
+  {
+    "id": "pilgrim-salicylic-niacinamide-serum",
+    "name": "Salicylic Acid & Niacinamide Oil Control Serum",
+    "brand": "Pilgrim", "brand_origin": "IN", "type": "serum", "price_inr": null,
+    "actives": ["salicylic-acid", "niacinamide", "hyaluronic-acid", "panthenol"],
+    "source_url": "https://discoverpilgrim.com/products/salicylic-acid-niacinamide-oil-control-serum",
+    "note": "Brand ingredient list checked 2026-12-24; listed as 2% salicylic acid and 3% niacinamide."
   }
 ]

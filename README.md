@@ -1,52 +1,66 @@
 # SkinSync
 
-> Indian students who are new to skincare actives buy several products and do not know which ones clash or how to space them across the week.
-> Other tools explain ingredients or flag a clash; SkinSync builds the whole AM/PM week for you from products sold in India, and shows the source behind every rule.
+SkinSync helps people organise skincare products they already own into a seven-day morning and evening routine. It checks a limited set of ingredient interactions, spaces products using documented rules, and explains the resulting schedule. The catalogue focuses on products sold in India.
 
-Pick the products you own. SkinSync finds the conflicts between them (for example retinol + glycolic acid) and builds a 7-day morning and night routine that keeps the clashing ones apart. Every rule links to a dermatology or cosmetic-chemistry source.
+SkinSync is a planning aid, not medical advice. Its checks do not establish that a product or combination is safe for a particular person.
 
-**Not medical advice.** It is a planning aid based on general published guidance.
+## Features
 
-## What is in v1
+- A catalogue of 154 products, including 146 from Indian brands, with product sources; the data lives in `data/products.json`.
+- Seven conflict rules and four timing rules, with sources in `data/rules.json`. Beginner and regular settings affect the frequency of some actives.
+- A step-by-step shelf builder and a seven-day AM/PM plan, including reasons, warnings and links to rule sources.
+- Custom products: paste an ingredient list, review the matches, and confirm or add tracked ingredients. Checks cover only confirmed, tracked ingredients. A custom product with none confirmed stays on the shelf but is not scheduled.
+- Grouped warnings when products in the same routine contain the same tracked active. A repeated ingredient is not automatically an incompatibility and is flagged rather than automatically separated.
+- Print/PDF and plain-text copy of the weekly schedule and its warnings, plus an optional AI explanation with a non-AI fallback.
 
-- 30 products sold in India (25 from Indian brands), each with a source link
-- 7 conflict rules and 4 timing rules, each with a source
-- Beginner and regular levels (beginners get strong actives on fewer days)
-- **"My product isn't here"**: paste any product's ingredient list; SkinSync finds the actives (typos included), you confirm, and it is planned like any other product
-- Step-by-step routine builder: pick or skip each step, then see the plan one day at a time
-- A reasons table: why each product is on the days it is on
-- **Explain my week** (AI): Gemini rewords the finished plan in simple words. Rules decide, AI only explains. Works without a key too, with a standard explanation.
+The catalogue records selected tracked ingredients, not necessarily a complete formula. Formulations and prices can change; check the actual packaging. The scheduler uses a greedy algorithm and does not guarantee an optimal plan. It does not assess skin type, allergies, medical conditions or every possible interaction.
 
-## Stack
+## Run locally
 
-React + Vite · FastAPI + Pydantic · JSON data files · Gemini API · pytest
+Requirements: Python 3.12, Node.js and npm. From the repository root, run the backend and frontend in separate terminals:
 
-## Run it
-
-```
-# terminal 1: backend
+```powershell
+# Terminal 1: API
 cd backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload        # API docs at http://localhost:8000/docs
-
-# terminal 2: frontend
-cd frontend
-npm install
-npm run dev                          # app at http://localhost:5173
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload
 ```
 
-Tests: `cd backend && pytest`
+```powershell
+# Terminal 2: web app
+cd frontend
+npm ci
+npm run dev
+```
 
-### Optional: turn on the AI explanation
+Open the URL Vite prints, normally [http://localhost:5173](http://localhost:5173). The API defaults to `http://localhost:8000`; its interactive documentation is at [http://localhost:8000/docs](http://localhost:8000/docs). To use a different API address, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` before starting or building the frontend.
 
-Copy `backend/.env.example` to `backend/.env` and add a free Gemini key from Google AI Studio. `backend/.env` is ignored by git, so the key is never pushed.
+The server loads the JSON catalogue at startup. Restart the API after editing a data file. The shelf, skipped steps and custom products are saved in browser local storage, not in an account; they do not automatically follow the user to another browser or device.
 
-## Docs
+## Optional AI explanation
 
-- [`docs/PHASE1_RESEARCH.md`](docs/PHASE1_RESEARCH.md): competitors, rules table, sources
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): design, algorithm, diagrams, API
-- [`INTERVIEW_NOTES.md`](INTERVIEW_NOTES.md): decisions, trade-offs, key code, interview questions
+Copy `backend/.env.example` to `backend/.env` and set `GEMINI_API_KEY`. `GEMINI_MODEL` is optional. Without a key, or when the AI request fails, the app returns a standard explanation. The rule engine creates the plan; the model is used to explain it. When AI is enabled, plan facts are sent to the configured Gemini service. Keep `.env` private and out of version control.
 
-## Next
+## Checks
 
-A2: scan a label photo. Later: Q&A over the sources.
+```powershell
+cd backend
+python -m pytest -q
+```
+
+```powershell
+cd frontend
+npm run build
+```
+
+The backend tests cover the matcher, scheduling, API and explanation fallback. The frontend build checks compilation; it is not a substitute for browser, accessibility or domain review.
+
+## Deployment and documentation
+
+`render.yaml` describes a Render API service and static frontend. Configure `ALLOWED_ORIGINS` on the API to the deployed frontend origin and set `VITE_API_URL` to the API's actual URL at frontend build time. The example value in the blueprint is deployment-specific; verify it before deploying. A sleeping API may take time to start.
+
+- [Architecture](docs/ARCHITECTURE.md) describes the original design; consult the code for the current implementation.
+- [Phase 1 research](docs/PHASE1_RESEARCH.md) is historical research rather than a current competitive benchmark.
+- The API exposes health, product, ingredient, rule, conflict, routine generation and explanation endpoints; see `/docs` for request and response schemas.

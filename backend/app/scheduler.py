@@ -3,8 +3,10 @@
 Idea in one line: basics go on every day; "active" products are placed one
 day at a time, skipping any active that clashes with one already placed.
 """
+from itertools import combinations
+
 from .engine import Catalog, detect_conflicts
-from .models import Conflict, Day, PlanItem, Product, Routine, Step
+from .models import Conflict, Day, DuplicateActiveWarning, PlanItem, Product, Routine, Step
 
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -20,16 +22,36 @@ DEFAULT_SLOTS = {"cleanser": {"AM", "PM"}, "toner": {"AM", "PM"}, "serum": {"AM"
 # Who gets first pick of a day when two actives are tied.
 FAMILY_PRIORITY = ["retinoid", "aha", "bha", "benzoyl_peroxide", "vitamin_c"]
 
+# These tracked ingredients can be treatment actives. Common supporting
+# ingredients such as hyaluronic acid and ceramides are deliberately excluded.
+DUPLICATE_ACTIVE_IDS = {
+    "alpha-arbutin", "kojic-acid", "tranexamic-acid", "gluconolactone", "azelaic-acid",
+}
+
 
 def build_week(products: list[Product], level: str, catalog: Catalog) -> Routine:
     conflicts = detect_conflicts(products, catalog)
     real = [c for c in conflicts if c.severity != "info"]      # conflicts that need action
     by_id = {p.id: p for p in products}
     warnings: list[str] = []
+    duplicate_active_warnings: list[DuplicateActiveWarning] = []
     reasons: dict[str, list[str]] = {p.id: [] for p in products}
 
-    actives = [p for p in products if catalog.is_active(p)]
-    basics = [p for p in products if not catalog.is_active(p)]
+    unverified = [p for p in products if p.brand_origin == "user" and not p.actives]
+    scheduled = [p for p in products if p not in unverified]
+    for p in products:
+        if p.brand_origin == "user":
+            warnings.append(
+                f"{p.name}: checks only cover the ingredients you confirmed; unrecognized "
+                "or missing ingredients are not checked."
+            )
+    for p in unverified:
+        warnings.append(f"{p.name} was left out of the schedule because no tracked ingredients "
+                        "were confirmed. This does not mean it is gentle or compatible.")
+        reasons[p.id].append("Not scheduled: no tracked ingredients confirmed")
+
+    actives = [p for p in scheduled if catalog.is_active(p)]
+    basics = [p for p in scheduled if not catalog.is_active(p)]
 
     def partners(pid: str) -> list[tuple[str, Conflict]]:
         """Products that pid has a real conflict with."""
@@ -167,6 +189,35 @@ def build_week(products: list[Product], level: str, catalog: Catalog) -> Routine
         pm.sort(key=lambda s: s.order)
         days.append(Day(day=name, am=am, pm=pm))
 
+    # Flag exact ingredient overlap in actual routines, without assuming that
+    # repetition is inherently incompatible or that concentrations are known.
+    for first, second in combinations(scheduled, 2):
+        shared = set(first.actives) & set(second.actives)
+        shared = sorted(i for i in shared if i in DUPLICATE_ACTIVE_IDS
+                        or catalog.ingredients[i].family != "none")
+        if not shared:
+            continue
+        overlaps = []
+        for day in days:
+            for label, steps in (("AM", day.am), ("PM", day.pm)):
+                ids = {s.product_id for s in steps}
+                if first.id in ids and second.id in ids:
+                    overlaps.append(f"{day.day} {label}")
+        if overlaps:
+            names = ", ".join(catalog.ingredients[i].name for i in shared)
+            message = (
+                f"{first.brand} {first.name} and {second.brand} {second.name} both list "
+                f"{names} in the same routine ({', '.join(overlaps)}). "
+                "Check product directions and concentrations; repeated ingredients do not "
+                "necessarily mean the products are incompatible."
+            )
+            warnings.append(message)
+            duplicate_active_warnings.append(DuplicateActiveWarning(
+                ingredients=[catalog.ingredients[i].name for i in shared],
+                products=[f"{first.brand} {first.name}", f"{second.brand} {second.name}"],
+                overlaps=overlaps, message=message,
+            ))
+
     # ---- Step 7: warnings and the per-product summary --------------------
     shelf_families = set().union(*(catalog.families_of(p) for p in products)) if products else set()
     needs_spf = [catalog.timing[f] for f in shelf_families
@@ -177,11 +228,19 @@ def build_week(products: list[Product], level: str, catalog: Catalog) -> Routine
 
     plan = []
     for p in products:
-        if p.id in slot:
+        if p in unverified:
+            item_slots, item_days = [], []
+        elif p.id in slot:
             item_slots, item_days = [slot[p.id]], [DAYS[d] for d in on[p.id]]
         else:
             item_slots, item_days = sorted(basic_slots[p.id]), (DAYS if basic_slots[p.id] else [])
         plan.append(PlanItem(product_id=p.id, name=f"{p.brand} {p.name}", slots=item_slots,
                              days=item_days, reasons=reasons[p.id] or ["Every day"]))
 
-    return Routine(level=level, days=days, plan=plan, conflicts=conflicts, warnings=warnings)
+    sunscreens = [p for p in products if p.type == "sunscreen"]
+    if sunscreens and any(not any(s.type == "sunscreen" for s in day.am) for day in days):
+        warnings.append("Your selected sunscreen is not scheduled every morning. Check the product "
+                        "ingredients and consider a compatible sunscreen for the missing mornings.")
+
+    return Routine(level=level, days=days, plan=plan, conflicts=conflicts, warnings=warnings,
+                   duplicate_active_warnings=duplicate_active_warnings)

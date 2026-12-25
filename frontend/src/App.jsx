@@ -193,6 +193,7 @@ export default function App() {
 
   const step = STEPS.find((s) => s.type === view);
   const tab = step ? "home" : view;              // picking a product still counts as Home
+  const completedSteps = STEPS.filter((s) => isDone(s.type)).length;
 
   return (
     <div className="app">
@@ -224,6 +225,7 @@ export default function App() {
         {view === "home" && (
           <>
             <header className="hero">
+              <p className="eyebrow">YOUR ROUTINE, MADE SIMPLE</p>
               <h1>Build your glow, one step at a time</h1>
               <p>Tap each step and pick what you own. We plan your week and keep clashing products apart.</p>
               {next && (
@@ -232,6 +234,17 @@ export default function App() {
                 </button>
               )}
             </header>
+
+            <section className="routine-progress" aria-label={`${completedSteps} of ${STEPS.length} routine steps completed`}>
+              <div className="progress-copy">
+                <span>Routine progress</span>
+                <strong>{completedSteps} / {STEPS.length} steps</strong>
+              </div>
+              <div className="progress-track" aria-hidden="true">
+                <span style={{ width: `${(completedSteps / STEPS.length) * 100}%` }} />
+              </div>
+              <p>{next ? `Next up: ${next.label}` : "Your routine is ready to plan."}</p>
+            </section>
 
             <ol className="vanity" aria-label="Your routine">
               {STEPS.map((s) => {
@@ -276,10 +289,11 @@ export default function App() {
 
         {step && (
           <section className="picker">
-            <button className="link" onClick={() => go("home")}>Back to my routine</button>
+            <button className="link back-link" onClick={() => go("home")}><span aria-hidden="true">←</span> Back to my routine</button>
+            <p className="picker-kicker">Step {STEPS.indexOf(step) + 1} of {STEPS.length}</p>
             <h1>Which {step.label.toLowerCase()} do you use?</h1>
             <p>
-              {step.many ? "Tap every serum you own, then press Done." : "Tap the one you own."}
+              {step.many ? `Tap every ${step.single || step.label.toLowerCase()} you own, then press Done.` : "Tap the one you own."}
             </p>
             <div className="picker-actions">
               <button className="chip" onClick={() => skip(step)}>{step.skip}</button>
@@ -409,7 +423,8 @@ function ProductCard({ product, picked, onPick }) {
       {product.custom && product.activeNames?.length > 0 && (
         <span className="strengths">{product.activeNames.map((s) => <span key={s}>{s}</span>)}</span>
       )}
-      <span className="price">{product.custom ? "Added by you" : `₹${product.price_inr}`}</span>
+      {product.note?.includes("2026-12-24") && <span className="product-note">Formula checked on brand site; compare with your pack.</span>}
+      <span className="price">{product.custom ? "Added by you" : product.price_inr == null ? "Price unavailable" : `₹${product.price_inr}`}</span>
       {picked && <span className="tick">On your shelf</span>}
     </button>
   );

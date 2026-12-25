@@ -88,3 +88,18 @@ def test_shelf_limit_counts_both_kinds():
 
 def test_zinc_oxide_is_not_zinc_pca():
     assert ids("Zinc Oxide, Titanium Dioxide") == set()
+
+
+def test_unmatched_custom_product_is_not_scheduled():
+    custom = {**CUSTOM_RETINOL, "actives": []}
+    res = client.post("/api/routines/generate", json={"custom_products": [custom]})
+    assert res.status_code == 200
+    result = res.json()
+    assert result["plan"][0]["days"] == []
+    assert all(not day["am"] and not day["pm"] for day in result["days"])
+    assert any("left out" in warning for warning in result["warnings"])
+
+
+def test_custom_product_with_confirmed_ingredients_warns_about_limits():
+    result = client.post("/api/routines/generate", json={"custom_products": [CUSTOM_RETINOL]}).json()
+    assert any("unrecognized" in warning for warning in result["warnings"])

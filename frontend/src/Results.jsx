@@ -14,22 +14,22 @@ const DAY_NAMES = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thurs
 const todayIndex = () => (new Date().getDay() + 6) % 7;
 
 // Plain-text week for WhatsApp or notes.
-function weekAsText(days) {
+function weekAsText(days, warnings) {
   const line = (s, i) => `  ${i + 1}. ${stepName(s.type)}: ${s.brand} ${s.name}`;
   return ["My SkinSync week 💗", ...days.map((d) => [
     "", `${DAY_NAMES[d.day]}`,
     " Morning:", ...(d.am.length ? d.am.map(line) : ["  Nothing"]),
     " Night:", ...(d.pm.length ? d.pm.map(line) : ["  Nothing"]),
-  ].join("\n"))].join("\n");
+  ].join("\n")), ...(warnings.length ? ["", "Important notes:", ...warnings.map((w) => `- ${w}`)] : [])].join("\n");
 }
 
 export default function Results({ routine, shelf, customs, level }) {
   return (
     <>
       <h1 className="center">Your week</h1>
-      <Warnings items={routine.warnings} />
-      <WeekGrid days={routine.days} plan={routine.plan} />
-      <PrintWeek days={routine.days} />
+      <Warnings items={routine.warnings} duplicates={routine.duplicate_active_warnings || []} />
+      <WeekGrid days={routine.days} plan={routine.plan} warnings={routine.warnings} />
+      <PrintWeek days={routine.days} warnings={routine.warnings} />
       <Explain shelf={shelf} customs={customs} level={level} />
       <Plan plan={routine.plan} />
       <Conflicts conflicts={routine.conflicts} />
@@ -37,17 +37,60 @@ export default function Results({ routine, shelf, customs, level }) {
   );
 }
 
-function Warnings({ items }) {
+function Warnings({ items, duplicates }) {
+  const [expanded, setExpanded] = useState(false);
   if (!items.length) return null;
+  const duplicateMessages = new Set(duplicates.map((item) => item.message));
+  const otherWarnings = items.filter((item) => !duplicateMessages.has(item));
+  const groups = new Map();
+  duplicates.forEach((item) => item.ingredients.forEach((ingredient) => {
+    if (!groups.has(ingredient)) groups.set(ingredient, []);
+    groups.get(ingredient).push(item);
+  }));
+  const ingredients = [...groups.keys()];
   return (
-    <section className="warnings" role="status">
-      {items.map((w) => <p key={w}>⚠ {w}</p>)}
+    <section className="warnings" aria-label="Routine warnings">
+      {otherWarnings.map((w) => <p key={w}>⚠ {w}</p>)}
+      {duplicates.length > 0 && (
+        <details className="duplicate-warnings" onToggle={(event) => setExpanded(event.currentTarget.open)}>
+          <summary>
+            <span className="duplicate-title">Repeated ingredients <span className="duplicate-count">{duplicates.length} product {duplicates.length === 1 ? "pair" : "pairs"}</span></span>
+            <span className="duplicate-summary">{ingredients.slice(0, 3).join(", ")}{ingredients.length > 3 ? ` and ${ingredients.length - 3} more` : ""}</span>
+            <span className="duplicate-toggle">{expanded ? "Hide details" : "View products & times"}</span>
+          </summary>
+          <div className="duplicate-content">
+            <p className="duplicate-intro">Repeated ingredients aren't necessarily incompatible. Check product directions and concentrations.</p>
+            {ingredients.map((ingredient) => <DuplicateGroup key={ingredient} ingredient={ingredient} items={groups.get(ingredient)} />)}
+          </div>
+        </details>
+      )}
     </section>
   );
 }
 
+function DuplicateGroup({ ingredient, items }) {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? items : items.slice(0, 5);
+  return (
+    <details className="duplicate-group">
+      <summary><strong>{ingredient}</strong><span>{items.length} product {items.length === 1 ? "pair" : "pairs"}</span></summary>
+      <div className="duplicate-group-content">
+        {visible.map((item) => (
+          <article className="duplicate-item" key={item.message}>
+            <span className="duplicate-times">{item.overlaps.join(" · ")}</span>
+            <ul>{item.products.map((product, index) => <li key={index}>{product}</li>)}</ul>
+          </article>
+        ))}
+        {items.length > 5 && <button className="duplicate-more" onClick={() => setShowAll(!showAll)}>
+          {showAll ? "Show fewer pairs" : `Show all ${items.length} pairs`}
+        </button>}
+      </div>
+    </details>
+  );
+}
+
 // One day at a time keeps the screen calm. Opens on today; dots mark busier days.
-function WeekGrid({ days, plan }) {
+function WeekGrid({ days, plan, warnings }) {
   const [index, setIndex] = useState(todayIndex);
   const [copied, setCopied] = useState(false);
   const day = days[index] || days[0];
@@ -59,7 +102,7 @@ function WeekGrid({ days, plan }) {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(weekAsText(days));
+      await navigator.clipboard.writeText(weekAsText(days, warnings));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -124,8 +167,8 @@ function Slot({ title, tone, steps, someDays }) {
   );
 }
 
-// Only visible when printing: the whole week on one page.
-function PrintWeek({ days }) {
+// Only visible when printing: the whole week and its warnings.
+function PrintWeek({ days, warnings }) {
   const cell = (steps) => steps.length
     ? <ol>{steps.map((s) => <li key={s.product_id}><strong>{stepName(s.type)}</strong> {s.brand} {s.name}</li>)}</ol>
     : "—";
@@ -141,6 +184,7 @@ function PrintWeek({ days }) {
           ))}
         </tbody>
       </table>
+      {warnings.length > 0 && <><h2>Important notes</h2><ul>{warnings.map((warning, i) => <li key={i}>{warning}</li>)}</ul></>}
       <p>Apply in the order listed. Sunscreen every morning. Made with SkinSync · not medical advice.</p>
     </section>,
     document.body,
@@ -228,7 +272,7 @@ function Conflicts({ conflicts }) {
   return (
     <details>
       <summary>Conflicts found ({conflicts.length})</summary>
-      {!conflicts.length && <p className="muted">None. These products can be used together.</p>}
+      {!conflicts.length && <p className="muted">No conflicts found by the rules checked. This does not guarantee compatibility.</p>}
       {conflicts.map((c) => (
         <article key={c.rule_id + c.product_a + c.product_b} className={`conflict ${c.severity}`}>
           <h3>
